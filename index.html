@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>魔導偶像團・見習篇</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="見習魔導">
+<meta name="theme-color" content="#2a2250"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#2b2140;background:linear-gradient(160deg,#2a2250 0%,#5b3f99 45%,#b46bb8 100%) fixed}
+#app{max-width:560px;margin:0 auto;padding:12px 12px 40px}
+svg{display:block;width:100%;height:100%}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.go{color:#2b2140;background:linear-gradient(#ffe36e,#ffc93c);border:3px solid #2b2140;border-radius:18px;padding:10px 22px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #2b2140}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #2b2140}
+.go.w{background:#fff}.go.sm{font-size:14px;padding:6px 12px;border-radius:12px;box-shadow:0 3px 0 #2b2140}
+.go.big{font-size:22px;padding:14px 36px;display:block;margin:16px auto 0}
+.go[disabled]{opacity:.5}
+.nav{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.center{text-align:center;color:#fff;font-weight:700}
+/* 開門頁 */
+.wel{text-align:center;color:#fff}
+.logo small{display:inline-block;background:#ff5c8a;padding:2px 12px;border-radius:12px;font-weight:900;margin-top:10px}
+.logo h1{margin:6px 0 0;font-size:clamp(30px,9vw,42px);letter-spacing:2px;color:#fff;text-shadow:0 3px 0 #ff5c8a,0 0 18px #ffb3d1}
+.logo p{margin:4px 0 0;font-weight:700;opacity:.9}
+.cast{position:relative;height:250px;margin:6px auto 0;max-width:420px}
+.cast>div{position:absolute;bottom:0}
+.cast .c1{left:0;width:42%;opacity:.95}.cast .c2{left:28%;width:46%;z-index:2}.cast .c3{right:0;width:26%;bottom:10px;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.wcard{background:#fff;color:#2b2140;border:3px solid #2b2140;border-radius:22px;padding:12px 16px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.wcard p{margin:6px 0;line-height:1.7;font-size:16px;font-weight:700}.wcard b{color:#7c3aed}
+/* 主頁 */
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:18px;margin-bottom:8px}
+.top .st{background:#ffd84d;color:#2b2140;border-radius:14px;padding:2px 12px;font-weight:900}
+.hero{display:flex;align-items:center;gap:10px;color:#fff}.hero .hh{width:110px;flex:none}.hero h2{margin:0}.hero p{margin:4px 0;font-weight:700;opacity:.9;line-height:1.5}
+.eps{display:grid;gap:10px;margin-top:8px}
+.ep{position:relative;text-align:left;background:#fff;border:3px solid #2b2140;border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ep .no{display:inline-block;background:#7c3aed;color:#fff;border-radius:10px;padding:0 8px;font-size:13px;font-weight:900}
+.ep b{display:block;font-size:19px;margin-top:2px}.ep small{color:#6b5b8a;font-weight:700}
+.ep i{position:absolute;right:12px;top:12px;font-style:normal;font-weight:900;color:#f5a400;font-size:18px}
+.ep i.new{background:#ff5c8a;color:#fff;border-radius:10px;padding:0 8px;font-size:13px}.ep i.soon{color:#9a8bb5;font-size:13px}
+.ep.lock{background:#e6e0f2;box-shadow:none}.ep.lock b{color:#8a7aa8}
+.row2{display:flex;gap:10px;justify-content:center;margin-top:14px}
+/* 進度條 */
+.prog{height:10px;background:#ffffff40;border-radius:8px;overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff5c8a)}
+/* 漫畫 */
+.comic{display:grid;gap:12px}
+.panel{position:relative;height:330px;border:4px solid #2b2140;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3);animation:pin .35s ease-out}
+@keyframes pin{from{transform:scale(.94);opacity:0}}
+.ch{position:absolute;bottom:-26px;width:46%;max-width:220px;transform:translateX(-50%)}
+.ch-p{width:28%;bottom:16px;animation:float 2.4s ease-in-out infinite}
+.bubs{position:absolute;inset:10px 10px auto 10px;display:flex;flex-direction:column;gap:8px}
+.bub{position:relative;background:#fff;border:3px solid #2b2140;border-radius:20px;padding:8px 12px;font-size:16px;font-weight:800;line-height:1.5;max-width:78%;box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.bub em{display:block;font-style:normal;font-size:12px;color:#7c3aed}
+.bub.b1{align-self:flex-end}
+.bub.dark{background:#2b2140;color:#fff;border-color:#e6304f}.bub.dark em{color:#ff8fa6}
+.cap{position:absolute;left:0;right:0;bottom:0;background:#2b2140e0;color:#fff;font-weight:800;padding:6px 12px;font-size:14px}
+.fxflash{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 60%,#ffffffaa 0 6deg,transparent 6deg 18deg);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fxsp i{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 1.4s infinite}
+.fxsp i:nth-child(1){left:10%;top:40%}.fxsp i:nth-child(2){left:85%;top:30%;animation-delay:.3s}.fxsp i:nth-child(3){left:20%;top:75%;animation-delay:.6s}.fxsp i:nth-child(4){left:70%;top:65%;animation-delay:.9s}.fxsp i:nth-child(5){left:50%;top:22%;animation-delay:.2s}.fxsp i:nth-child(6){left:35%;top:50%;animation-delay:.5s}.fxsp i:nth-child(7){left:92%;top:72%;animation-delay:.8s}.fxsp i:nth-child(8){left:5%;top:20%;animation-delay:1.1s}
+@keyframes tw{50%{transform:scale(1.8) rotate(45deg);opacity:.4}}
+.fxmc{position:absolute;right:-20px;bottom:-10px;width:62%;opacity:.8;animation:spin 14s linear infinite}
+/* 卡片 */
+.card2{background:#fff;border:3px solid #2b2140;border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.card2 h2{margin:0 0 4px}.card2 p{line-height:1.6;font-weight:700}
+.pick{display:flex;gap:8px;margin:8px 0}
+.mcb{flex:1;background:#f4f0ff;border:3px solid #2b2140;border-radius:16px;padding:6px}.mcb svg{height:80px}.mcb b{font-size:14px}
+.mcb.dn{background:#d9f7e4}.mcb small{display:block;font-size:11px;color:#7c5cff;font-weight:800}
+.track{background:#fffaf0;border:2px dashed #c9b7ff;border-radius:14px;padding:4px 6px;position:relative}.track small{position:absolute;right:8px;top:4px;font-weight:700;color:#8a7aa8}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-weight:800;text-align:center}.tb th,.tb td{border:2px solid #2b2140;padding:6px}.tb th{background:#efe9ff}
+.ask{background:#f4fffa;border:3px solid #2b2140;border-radius:16px;padding:10px;font-weight:700;line-height:1.6}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{border:3px solid #2b2140;border-radius:14px;background:#fff;padding:10px;font-size:17px;font-weight:800;text-align:left}
+.opt.ok{background:#bff3cf}.opt.no{background:#ffd0da;opacity:.7}
+.good{color:#138a48;font-weight:900}.bad{color:#d0284f;font-weight:900}
+/* 咒語卡 */
+.spell{background:linear-gradient(160deg,#fffdf3,#fff1fb);border:4px solid #2b2140;border-radius:24px;padding:16px;box-shadow:0 0 0 6px #ffd84d,0 10px 0 rgba(0,0,0,.3);animation:pin .5s}
+.sp-h{text-align:center;color:#ff5c8a;font-weight:900;letter-spacing:4px}.spell h2{text-align:center;margin:4px 0 8px}
+.spell ol{padding-left:22px;margin:0}.spell li{font-size:18px;line-height:1.7;font-weight:700;margin:6px 0}.spell li b{color:#7c3aed}
+.sp-f{display:flex;align-items:center;gap:8px;margin-top:8px}.sp-f svg{width:70px;height:66px;flex:none}.sp-f p{margin:0;font-weight:800;color:#138a48}
+/* 任務 */
+.mhead{display:flex;align-items:flex-end;gap:6px;margin-bottom:8px}.mav{width:84px;height:96px;flex:none;overflow:hidden}
+.mb{background:#fff;border:3px solid #2b2140;border-radius:18px 18px 18px 4px;padding:8px 12px;font-weight:800;line-height:1.6;font-size:16px}.mb em{display:block;font-style:normal;font-size:12px;color:#7c3aed}.mhead{align-items:flex-start}.hs{margin:4px 0}.hs small{color:#4a5a7a;font-size:13px}
+.mt{display:inline-block;background:#ff5c8a;color:#fff;font-weight:900;border-radius:10px;padding:0 10px}
+.qq{font-size:19px;line-height:1.6;margin:8px 0}
+.qpic{max-width:300px;margin:0 auto}
+.stp{border-radius:14px;padding:8px 10px;margin-top:8px}.stp.dn{background:#efe9ff;display:flex;justify-content:space-between;gap:8px;font-weight:800}.stp.dn span{color:#7c3aed}
+.stp.on{background:#fff8dc;border:3px solid #2b2140}
+.hint{background:#eaf6ff;border-radius:12px;padding:8px 10px;font-weight:700;line-height:1.6;margin:8px 0 0}
+.ansbox{margin-top:12px}
+.ain{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff8dc;border:3px solid #2b2140;border-radius:14px;padding:8px;font-size:26px;font-weight:900;min-height:56px}
+.ain span{min-width:80px;text-align:center;border-bottom:3px dashed #2b2140}.ain em{font-style:normal;font-size:18px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.kp button{font-size:22px;font-weight:900;padding:10px;border:3px solid #2b2140;border-radius:12px;background:#fff}
+.arow{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* 完成 */
+.fin{background:#fff;border:3px solid #2b2140;border-radius:24px;padding:16px;text-align:center}
+.bigst span{font-size:48px;color:#e0d8ee}.bigst span.on{color:#ffc93c;text-shadow:0 2px 0 #2b2140}
+.small{font-size:14px;color:#6b5b8a}
+.pt p{font-size:15px}
+.ch-g{width:40%;bottom:6px}
+
+.gopts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.gob{flex:1;min-width:72px;border:3px solid #2b2140;border-radius:14px;background:#fff;padding:8px 6px;font-weight:900;font-size:15px}
+.gob.dn{background:#efe9ff}.gob.on{background:#ffe36e}
+.gview{background:#fffaf0;border:2px dashed #c9b7ff;border-radius:14px;padding:8px;min-height:120px}
+.gpic{max-width:340px;margin:0 auto}.gnote{margin:6px 0 0;line-height:1.7;font-weight:700}.gnote b{color:#7c3aed}.center2{text-align:center;color:#8a7aa8;font-weight:800;margin:40px 0}
+.spell.sm{margin-bottom:16px}.spell.sm li{font-size:16px}
+
+/* 等級、更衣室 */
+.lvbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:3px solid #2b2140;border-radius:16px;padding:6px 10px;color:#2b2140;margin:4px 0}
+.lvbar b{background:#7c3aed;color:#fff;border-radius:10px;padding:0 8px}.lvbar span{font-weight:900}
+.lvbar .xpb{flex:1;min-width:90px;height:10px;background:#efe9ff;border-radius:6px;overflow:hidden}.lvbar .xpb i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff5c8a)}
+.lvbar small{font-weight:800;color:#6b5b8a}
+.hero .hh{position:relative;width:120px;height:150px}.hero .hh .spinc{position:absolute;left:-6px;top:6px;width:132px;height:132px}.hero .hh2{position:absolute;inset:0}
+.wardb{margin:4px 0}
+.spinc{animation:spin 18s linear infinite}
+.stagev{position:relative;height:280px;margin:8px auto;max-width:300px}.stagev .spinc{position:absolute;inset:10px 0 auto 0;width:100%;height:260px}.stagev .sv2{position:absolute;left:50%;bottom:0;width:210px;transform:translateX(-50%)}
+.wtabs{display:flex;gap:6px;margin:8px 0}.wtabs button{flex:1;border:3px solid #2b2140;border-radius:14px;background:#fff;font-weight:900;font-size:16px;padding:8px}.wtabs button.on{background:#ffe36e}
+.witems{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.wi{background:#fff;border:3px solid #2b2140;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wi svg{width:64px;height:64px}.wi b{font-size:13px}.wi small{font-size:11px;font-weight:800;color:#7c3aed}
+.wi.on{background:#fff3bf;box-shadow:0 0 0 3px #ffd84d}.wi.lk{background:#e6e0f2;opacity:.75}.wi.lk small{color:#8a7aa8}
+.hsw,.osw{display:block;width:56px;height:56px;border-radius:50%;border:3px solid #2b2140;margin:4px;position:relative}
+.osw{border-radius:14px}.osw em{position:absolute;left:50%;top:6px;width:18px;height:18px;transform:translateX(-50%) rotate(45deg);border:2px solid #2b2140}
+.wi.lk .hsw,.wi.lk .osw,.wi.lk svg{filter:grayscale(1) brightness(1.2)}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#2b2140;color:#ffd84d;font-weight:900;padding:8px 18px;border-radius:20px;z-index:99;animation:tst 1.5s forwards;pointer-events:none}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,-10px)}15%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.ov{position:fixed;inset:0;background:rgba(30,20,50,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:90;overflow-y:auto}
+.lvbox{background:#fff;border:4px solid #2b2140;border-radius:26px;padding:16px;text-align:center;max-width:380px;width:100%;box-shadow:0 0 0 6px #ffd84d;animation:pin .4s}
+.lvh{color:#ff5c8a;font-weight:900;letter-spacing:4px}.lvbig{font-size:46px;font-weight:900;color:#7c3aed;line-height:1}.lvbox h2{margin:2px 0}
+.lvav{position:relative;height:200px;max-width:220px;margin:0 auto}.lvc{position:absolute;inset:0;width:100%;height:190px;animation:spin 10s linear infinite}.lvh2{position:absolute;left:50%;bottom:0;width:150px;transform:translateX(-50%)}
+.newi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.newi span{background:#fff3bf;border:2px solid #2b2140;border-radius:12px;padding:3px 10px;font-weight:900}
+.fc{position:relative;height:210px}.fc .spinc{position:absolute;left:50%;top:0;width:200px;height:200px;margin-left:-100px}.fc .hh2{position:absolute;left:50%;bottom:0;width:160px;transform:translateX(-50%)}
+.xpg{color:#7c3aed;font-weight:900}
+
+.pt h3{margin:16px 0 4px}.pt textarea{width:100%;font-size:12px;border:2px solid #2b2140;border-radius:12px;padding:8px;font-family:monospace}
+.cfin{margin-top:4px}
+</style></head><body><div id="app"></div><script>
+/* ===== 原創角色（漫畫風 SVG） ===== */
+const INK='#2b2140';
+const sv=(b,vb)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
+let GID=0;
+function eyes(x1,x2,y,iris,expr,s=1){
+ const k='g'+(++GID);
+ if(expr==='happy'||expr==='laugh')return `<path d="M${x1-11*s} ${y+2}q11 -12 22 0M${x2-11*s} ${y+2}q11 -12 22 0" fill="none" stroke="${INK}" stroke-width="3.4"/>`;
+ if(expr==='calm')return [x1,x2].map(x=>`<path d="M${x-12} ${y-3}q12 -5 24 0" fill="none" stroke="${INK}" stroke-width="3.2"/><path d="M${x-11} ${y-2}q11 -2 22 0 v8q-11 7 -22 0z" fill="${iris}"/><ellipse cx="${x}" cy="${y+3}" rx="5" ry="4.4" fill="${INK}" opacity=".75"/><circle cx="${x+4}" cy="${y}" r="2.2" fill="#fff"/>`).join('');
+ const ry=expr==='surprise'?17:15,rx=expr==='surprise'?12:12;
+ return `<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}"/><stop offset=".5" stop-color="${iris}"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs>`+[x1,x2].map((x,i)=>`<path d="M${x-10} ${y-ry-9}q10 -${expr==='surprise'?7:4} 20 0" fill="none" stroke="${INK}" stroke-width="2" opacity=".7"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><ellipse cx="${x}" cy="${y+1.5}" rx="${rx-1.5}" ry="${ry-1.5}" fill="url(#${k})"/><ellipse cx="${x}" cy="${y+3}" rx="4.5" ry="6" fill="${INK}" opacity=".75"/><circle cx="${x+4}" cy="${y-5}" r="4.4" fill="#fff"/><circle cx="${x-4.5}" cy="${y+7}" r="2" fill="#fff"/><path d="M${x-rx-1} ${y-ry+5}q${rx+1} -10 ${2*rx+2} -1" fill="none" stroke="${INK}" stroke-width="4"/><path d="M${i?x+rx:x-rx} ${y-ry+5}l${i?4:-4} -3" stroke="${INK}" stroke-width="3"/>`).join('')
+  +(expr==='think'?`<path d="M${x1-10} ${y-ry-6}q10 -6 20 -2M${x2+10} ${y-ry-10}q-10 -4 -20 0" fill="none" stroke="${INK}" stroke-width="2.6"/>`:'')
+  +(expr==='worry'?`<path d="M${x1-12} ${y-ry-2}l20 -5M${x2+12} ${y-ry-2}l-20 -5" stroke="${INK}" stroke-width="2.6"/>`:'');
+}
+function mouth(x,y,expr){
+ return {smile:`<path d="M${x-6} ${y}q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.6"/>`,
+  happy:`<path d="M${x-9} ${y-2}q9 14 18 0z" fill="#e8577b" stroke="${INK}" stroke-width="2.4"/>`,
+  laugh:`<path d="M${x-10} ${y-3}q10 16 20 0z" fill="#e8577b" stroke="${INK}" stroke-width="2.4"/>`,
+  surprise:`<ellipse cx="${x}" cy="${y+2}" rx="5" ry="7" fill="#e8577b" stroke="${INK}" stroke-width="2.4"/>`,
+  think:`<path d="M${x-6} ${y+2}h10" stroke="${INK}" stroke-width="2.6"/>`,
+  worry:`<path d="M${x-7} ${y+3}q7 -5 14 0" fill="none" stroke="${INK}" stroke-width="2.6"/>`,
+  calm:`<path d="M${x-5} ${y}q5 3 10 0" fill="none" stroke="${INK}" stroke-width="2.4"/>`,
+  cool:`<path d="M${x-6} ${y}q7 3 10 -2" fill="none" stroke="${INK}" stroke-width="2.4"/>`}[expr]||'';
+}
+/* 星夏：主角，練習生 */
+/* ===== 星夏的造型（更衣室） ===== */
+const HAIRS={lav:{n:'星光紫',c:'#d9b3ff',d:'#b98fe6',t:'#c9a2f2'},pink:{n:'草莓粉',c:'#ffb3d1',d:'#f07aa8',t:'#ff9cc4'},mint:{n:'薄荷綠',c:'#a8ecd0',d:'#5cc79e',t:'#86dcb9'},gold:{n:'蜂蜜金',c:'#ffe08a',d:'#e8b84a',t:'#f5cd66'},sky:{n:'天空藍',c:'#a9d8ff',d:'#5aa8e8',t:'#86c4f5'},silver:{n:'月光銀',c:'#eef0fa',d:'#b9bfd8',t:'#d9ddf0'}};
+const OUTFITS={
+ trainee:{n:'練習生制服',jk:'#c9b6f2',sh:'#fff',rb:'#ff8fb8',deco:'star'},
+ stage:{n:'星光舞台裝',jk:'#ff8fb8',sh:'#fff6d6',rb:'#ffd84d',deco:'star',spark:1},
+ sakura:{n:'櫻花偶像服',jk:'#ffd0e2',sh:'#fff',rb:'#ff6f9f',deco:'flower'},
+ sailor:{n:'海洋水手服',jk:'#5aa8e8',sh:'#fff',rb:'#e8344f',deco:'bow',sailor:1},
+ mage:{n:'夜空魔導袍',jk:'#3a3f8c',sh:'#e9e4ff',rb:'#ffd84d',deco:'moon',cape:'#26285e'},
+ meteor:{n:'流星團聯名裝',jk:'#2a2338',sh:'#f4f4f8',rb:'#e6304f',deco:'star2',spark:1},
+ queen:{n:'黃金女王裝',jk:'#ffd84d',sh:'#fff',rb:'#e8590c',deco:'crown',cape:'#c0392b'},
+ rainbow:{n:'彩虹終極舞台裝',jk:'url(#rbw)',sh:'#fff',rb:'#ff5c8a',deco:'crown',spark:1,rainbow:1}};
+function curLook(){try{return Object.assign({hair:'lav',outfit:'trainee',circle:'basic'},(S&&S.look)||{})}catch(e){return {hair:'lav',outfit:'trainee',circle:'basic'}}}
+function decoSVG(d){return {
+ star:`<path d="M150 62 l5 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#ffd84d" stroke="${INK}" stroke-width="2.2"/>`,
+ star2:`<path d="M150 62 l5 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#e6304f" stroke="${INK}" stroke-width="2.2"/>`,
+ flower:[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a} 152 72)" cx="152" cy="62" rx="5.5" ry="8" fill="#ffb3cf" stroke="${INK}" stroke-width="1.8"/>`).join('')+`<circle cx="152" cy="72" r="4" fill="#ffd84d"/>`,
+ bow:`<path d="M152 70 l-16 -10 v20z M152 70 l16 -10 v20z" fill="#e8344f" stroke="${INK}" stroke-width="2.2"/><circle cx="152" cy="70" r="4.5" fill="#e8344f" stroke="${INK}" stroke-width="2"/>`,
+ moon:`<path d="M156 56 a14 14 0 1 0 6 24 a11 11 0 1 1 -6 -24z" fill="#ffe08a" stroke="${INK}" stroke-width="2.2"/>`,
+ crown:`<path d="M70 52 l8 -18 12 12 10 -18 10 18 12 -12 8 18z" fill="#ffd84d" stroke="${INK}" stroke-width="2.6"/><circle cx="100" cy="30" r="3.5" fill="#ff5c8a"/><circle cx="78" cy="36" r="3" fill="#5aa8e8"/><circle cx="122" cy="36" r="3" fill="#5aa8e8"/>`}[d]||'';}
+/* 星夏：主角，練習生（會依更衣室的造型改變） */
+function hoshika(expr='smile',pose=''){
+ const e=expr,L=curLook(),H=HAIRS[L.hair]||HAIRS.lav,O=OUTFITS[L.outfit]||OUTFITS.trainee;
+ const sleeve=O.jk;
+ const arm=pose==='point'?`<path d="M150 214 L188 168" stroke="#ffe3d6" stroke-width="13"/><circle cx="190" cy="164" r="8" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`
+  :pose==='fist'?`<path d="M148 222 L172 186" stroke="${sleeve}" stroke-width="16"/><circle cx="175" cy="180" r="10" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`:'';
+ const defs=O.rainbow?`<defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#ff9fb8"/><stop offset=".33" stop-color="#ffe08a"/><stop offset=".66" stop-color="#a8ecd0"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>`:'';
+ return sv(`${defs}
+ ${O.cape?`<path d="M30 206 C20 236 22 256 26 262 L174 262 C178 256 180 236 170 206 C150 196 50 196 30 206Z" fill="${O.cape}" stroke="${INK}" stroke-width="3"/>`:''}
+ <path d="M44 120 C30 190 40 238 58 250 L142 250 C160 238 170 190 156 120 Z" fill="${H.d}" stroke="${INK}" stroke-width="3"/>
+ <path d="M160 70 C204 70 214 140 190 186 C182 160 176 120 160 104Z" fill="${H.t}" stroke="${INK}" stroke-width="3"/>
+ <path d="M56 214 C60 196 140 196 144 214 L150 262 L50 262Z" fill="${O.sh}" stroke="${INK}" stroke-width="3"/>
+ ${O.sailor?`<path d="M62 204 L100 236 L138 204 L146 222 L100 250 L54 222Z" fill="#5aa8e8" stroke="${INK}" stroke-width="2.6"/><path d="M66 214 L100 240 L134 214" fill="none" stroke="#fff" stroke-width="2.4"/>`:''}
+ <path d="M42 230 C46 212 64 206 72 214 L64 262 L36 262Z" fill="${O.jk}" stroke="${INK}" stroke-width="3"/><path d="M158 230 C154 212 136 206 128 214 L136 262 L164 262Z" fill="${O.jk}" stroke="${INK}" stroke-width="3"/>
+ <path d="M86 206 L100 224 L114 206" fill="${O.rb}" stroke="${INK}" stroke-width="2.6"/><path d="M100 222 l-12 12 12 -4 12 4z" fill="${O.rb}" stroke="${INK}" stroke-width="2.4"/>
+ ${O.spark?`<path d="M74 236 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1z M128 240 l2 4 4 .8 -3 2.6 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -2.6 4 -.8z" fill="#ffd84d" stroke="${INK}" stroke-width="1.2"/>`:''}
+ <path d="M88 186 h24 v22 h-24z" fill="#ffe3d6" stroke="${INK}" stroke-width="2.6"/>
+ <ellipse cx="100" cy="122" rx="56" ry="60" fill="#ffe8de" stroke="${INK}" stroke-width="3"/>
+ ${eyes(78,122,136,'#8b5cf6',e)}
+ <ellipse cx="66" cy="156" rx="8" ry="4" fill="#ff9fb8" opacity=".7"/><ellipse cx="134" cy="156" rx="8" ry="4" fill="#ff9fb8" opacity=".7"/>
+ ${mouth(100,164,e)}
+ <path d="M42 120 C36 58 72 44 100 44 C134 44 166 60 158 122 C150 100 140 92 132 86 C134 98 126 108 120 112 C120 98 112 90 104 86 C100 100 86 108 74 110 C80 100 80 92 78 88 C66 96 54 106 42 120Z" fill="${H.c}" stroke="${INK}" stroke-width="3"/>
+ <path d="M70 64 q20 -10 44 -4" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>
+ ${decoSVG(O.deco)}
+ ${arm}`,'0 0 210 262');
+}
+/* ===== 魔法陣收藏 ===== */
+const CIRCLES={
+ basic:{n:'基礎六芒陣',c:'#a78bfa',k:'hex'},flower:{n:'花瓣陣',c:'#ff8fb8',k:'petal'},moon:{n:'月光陣',c:'#7fb4ff',k:'moon'},snow:{n:'雪花陣',c:'#7fd8e8',k:'snow'},
+ heart:{n:'愛心陣',c:'#ff6f9f',k:'heart'},sun:{n:'太陽陣',c:'#ffb020',k:'sun'},galaxy:{n:'銀河陣',c:'#8c6cff',k:'galaxy'},rainbow:{n:'彩虹終極陣',c:'#ff5c8a',k:'rainbow'}};
+function circleArt(id,r=54){const C=CIRCLES[id]||CIRCLES.basic,c=C.c;let g=`<circle r="${r+6}" fill="${c}" opacity=".16"/><circle r="${r}" fill="none" stroke="${c}" stroke-width="3.5"/><circle r="${r*.8}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+ const rot=(n,f)=>[...Array(n)].map((_,i)=>f(i*360/n)).join('');
+ if(C.k==='hex')return magicCircle(r,c);
+ if(C.k==='petal')g+=rot(8,a=>`<ellipse transform="rotate(${a})" cy="${-r*.45}" rx="${r*.14}" ry="${r*.32}" fill="none" stroke="${c}" stroke-width="2"/>`)+`<circle r="${r*.14}" fill="${c}"/>`;
+ if(C.k==='moon')g+=`<path d="M${r*.1} ${-r*.5} a${r*.5} ${r*.5} 0 1 0 0 ${r} a${r*.38} ${r*.38} 0 1 1 0 ${-r}z" fill="${c}" opacity=".8"/>`+rot(6,a=>`<circle transform="rotate(${a})" cy="${-r*.8}" r="3" fill="${c}"/>`);
+ if(C.k==='snow')g+=rot(6,a=>`<path transform="rotate(${a})" d="M0 0V${-r*.7}M0 ${-r*.45}l${r*.14} ${-r*.14}M0 ${-r*.45}l${-r*.14} ${-r*.14}" stroke="${c}" stroke-width="2.4" fill="none"/>`);
+ if(C.k==='heart')g+=rot(4,a=>`<path transform="rotate(${a}) translate(0 ${-r*.48}) scale(${r/90})" d="M0 12 C-22 -4 -10 -22 0 -10 C10 -22 22 -4 0 12z" fill="${c}" opacity=".85"/>`)+`<circle r="${r*.12}" fill="${c}"/>`;
+ if(C.k==='sun')g+=rot(12,a=>`<path transform="rotate(${a})" d="M0 ${-r*.3}L${r*.07} ${-r*.62}L0 ${-r*.72}L${-r*.07} ${-r*.62}Z" fill="${c}"/>`)+`<circle r="${r*.28}" fill="none" stroke="${c}" stroke-width="3"/>`;
+ if(C.k==='galaxy')g+=`<path d="M0 0 C${r*.3} ${-r*.4} ${r*.7} ${-r*.1} ${r*.6} ${r*.3}M0 0 C${-r*.3} ${r*.4} ${-r*.7} ${r*.1} ${-r*.6} ${-r*.3}" stroke="${c}" stroke-width="3" fill="none"/>`+rot(10,a=>`<circle transform="rotate(${a})" cy="${-r*(.3+(a%72)/200)}" r="2" fill="#fff6c2"/>`);
+ if(C.k==='rainbow'){const cs=['#ff8fb8','#ffd84d','#a8ecd0','#86c4f5','#b9a2ff'];g=`<circle r="${r+6}" fill="#fff" opacity=".2"/>`+cs.map((x,i)=>`<circle r="${r-i*7}" fill="none" stroke="${x}" stroke-width="5"/>`).join('')+rot(8,a=>`<path transform="rotate(${a}) translate(0 ${-r*.25})" d="M0 -6l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z" fill="#fff"/>`);}
+ return g;}
+/* 露米娜老師：三百歲魔導師 */
+function lumina(expr='calm',pose=''){
+ const staff=pose==='staff'?`<path d="M176 262 L186 96" stroke="#7a5a3a" stroke-width="7"/><circle cx="187" cy="88" r="12" fill="#9ee7ff" stroke="${INK}" stroke-width="2.6"/><path d="M187 70v-8M205 88h8M169 88h-8" stroke="#9ee7ff" stroke-width="3"/>`:'';
+ return sv(`${staff}
+ <path d="M40 112 C26 170 28 236 42 262 L158 262 C172 236 174 170 160 112Z" fill="#26407a" stroke="${INK}" stroke-width="3"/>
+ <path d="M30 262 C34 216 56 200 100 198 C144 200 166 216 170 262Z" fill="#3b2a5c" stroke="${INK}" stroke-width="3"/>
+ <path d="M76 200 L100 236 L124 200" fill="#e9e4ff" stroke="${INK}" stroke-width="2.6"/>
+ <circle cx="100" cy="228" r="8" fill="#ffd84d" stroke="${INK}" stroke-width="2.4"/><path d="M100 222l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#fff"/>
+ <path d="M88 180 h24 v24 h-24z" fill="#fbe9df" stroke="${INK}" stroke-width="2.6"/>
+ <ellipse cx="100" cy="122" rx="52" ry="58" fill="#fbebe2" stroke="${INK}" stroke-width="3"/>
+ ${eyes(80,120,130,'#2fb6b0',expr)}
+ <ellipse cx="72" cy="150" rx="6" ry="3" fill="#ffb0c0" opacity=".45"/><ellipse cx="128" cy="150" rx="6" ry="3" fill="#ffb0c0" opacity=".45"/>
+ ${mouth(100,158,expr)}
+ <path d="M46 126 C40 60 72 48 100 48 C130 48 162 60 154 126 C150 108 146 96 136 90 C132 104 116 110 100 110 C112 100 112 92 110 84 C98 96 78 100 62 100 C56 108 50 116 46 126Z" fill="#2d4e9e" stroke="${INK}" stroke-width="3"/>
+ <path d="M122 54 C132 70 140 80 154 92" fill="none" stroke="#cfe3ff" stroke-width="5"/>
+ <path d="M58 62 L48 30 L74 52Z" fill="#3b2a5c" stroke="${INK}" stroke-width="2.6" opacity="0"/>
+ <path d="M44 70 C60 40 140 40 156 70 C140 62 60 62 44 70Z" fill="#3b2a5c" stroke="${INK}" stroke-width="2.6"/>
+ <path d="M150 64 l3 6 6 1 -4.5 4 1.5 6.5 -6 -3.5 -6 3.5 1.5 -6.5 -4.5 -4 6 -1z" fill="#cfe3ff" stroke="${INK}" stroke-width="1.8"/>`,'0 0 215 262');
+}
+/* 噗噗：會講話的小龍 */
+function pupu(expr='smile'){
+ const e=expr==='happy'?`<path d="M38 50q6 -7 12 0M62 50q6 -7 12 0" fill="none" stroke="${INK}" stroke-width="3"/>`:`<ellipse cx="44" cy="50" rx="5" ry="6.5" fill="${INK}"/><ellipse cx="68" cy="50" rx="5" ry="6.5" fill="${INK}"/><circle cx="46" cy="47" r="2" fill="#fff"/><circle cx="70" cy="47" r="2" fill="#fff"/>`;
+ return sv(`<path d="M20 56 C4 44 6 28 14 26 C16 38 24 44 30 46Z" fill="#c6f3e0" stroke="${INK}" stroke-width="2.6"/><path d="M92 56 C108 44 106 28 98 26 C96 38 88 44 82 46Z" fill="#c6f3e0" stroke="${INK}" stroke-width="2.6"/>
+ <path d="M86 92 C104 96 108 84 102 78" fill="none" stroke="${INK}" stroke-width="2.6"/>
+ <ellipse cx="56" cy="80" rx="30" ry="22" fill="#7fdcb5" stroke="${INK}" stroke-width="2.6"/><ellipse cx="56" cy="84" rx="18" ry="13" fill="#e9fff4"/>
+ <ellipse cx="56" cy="50" rx="32" ry="28" fill="#7fdcb5" stroke="${INK}" stroke-width="2.6"/>
+ <path d="M44 24 L40 10 L52 22Z M68 24 L72 10 L60 22Z" fill="#ffd84d" stroke="${INK}" stroke-width="2.4"/>
+ ${e}<ellipse cx="36" cy="60" rx="5" ry="3" fill="#ff9fb8" opacity=".7"/><ellipse cx="76" cy="60" rx="5" ry="3" fill="#ff9fb8" opacity=".7"/>
+ ${expr==='surprise'?`<ellipse cx="56" cy="64" rx="4" ry="5" fill="#e8577b" stroke="${INK}" stroke-width="2"/>`:`<path d="M50 62q6 5 12 0" fill="none" stroke="${INK}" stroke-width="2.4"/>`}`,'0 0 112 104');
+}
+/* 魔法陣 */
+function magicCircle(r=46,col='#a78bfa',glow=true){
+ const t=[0,60,120,180,240,300];
+ return `<g>${glow?`<circle r="${r+6}" fill="${col}" opacity=".18"/>`:''}<circle r="${r}" fill="none" stroke="${col}" stroke-width="3.5"/><circle r="${r*.78}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="${t.map((a,i)=>{const x=r*.78*Math.cos((a-90)*Math.PI/180),y=r*.78*Math.sin((a-90)*Math.PI/180);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('')}Z" fill="none" stroke="${col}" stroke-width="2"/>
+ <path d="M0 ${-r*.78} L${r*.675} ${r*.39} L${-r*.675} ${r*.39}Z M0 ${r*.78} L${r*.675} ${-r*.39} L${-r*.675} ${-r*.39}Z" fill="none" stroke="${col}" stroke-width="1.6"/><circle r="4" fill="${col}"/></g>`;
+}
+/* 夜璃：對手「流星團」隊長 */
+function yori(expr='cool'){
+ return sv(`
+ <path d="M38 116 C26 180 40 236 52 250 L148 250 C160 236 174 180 162 116Z" fill="#2a2338" stroke="${INK}" stroke-width="3"/>
+ <path d="M50 214 C56 196 144 196 150 214 L156 262 L44 262Z" fill="#1d1a2b" stroke="${INK}" stroke-width="3"/>
+ <path d="M86 200 L100 218 L114 200" fill="#e6304f" stroke="${INK}" stroke-width="2.6"/>
+ <path d="M56 222 l-8 40M144 222 l8 40" stroke="#c0c4d6" stroke-width="3"/>
+ <path d="M88 184 h24 v22 h-24z" fill="#fbe2d8" stroke="${INK}" stroke-width="2.6"/>
+ <ellipse cx="100" cy="122" rx="54" ry="58" fill="#fbe8de" stroke="${INK}" stroke-width="3"/>
+ ${eyes(78,122,134,'#e6304f',expr==='cool'?'calm':expr)}
+ ${mouth(100,160,expr)}
+ <path d="M42 126 C34 56 74 42 100 42 C130 42 168 56 158 126 C156 104 150 92 140 84 C138 100 124 104 112 106 C118 96 118 88 116 80 C102 94 82 102 66 100 C60 110 50 116 42 126Z" fill="#2e2540" stroke="${INK}" stroke-width="3"/>
+ <path d="M128 50 C142 66 150 82 156 100" fill="none" stroke="#e6304f" stroke-width="6"/>
+ <circle cx="54" cy="56" r="16" fill="#2e2540" stroke="${INK}" stroke-width="3"/><circle cx="146" cy="56" r="16" fill="#2e2540" stroke="${INK}" stroke-width="3"/>
+ <path d="M142 46 l2.5 5 5.5 .8 -4 4 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -4 5.5 -.8z" fill="#e6304f"/>`,'0 0 200 262');
+}
+const CH={h:hoshika,l:lumina,p:pupu,r:yori};
+const CHN={h:'星夏',l:'露米娜老師',p:'噗噗',r:'夜璃'};
+const BG={
+ room:'linear-gradient(#fff4e8,#ffe0ec)',flash:'radial-gradient(circle,#fff 0,#e9d8ff 40%,#b79cff 100%)',
+ stage:'linear-gradient(#b9e3ff 0,#e9dcff 60%,#ffe6f2 100%)',magic:'radial-gradient(circle at 50% 70%,#efe6ff 0,#cbb7ff 60%,#9d86ef 100%)',
+ night:'linear-gradient(#2a2250,#5a3f8c 70%,#8d5fb0)'};
+/* 毛球獸：被鎖鏈拴住的守護獸 */
+function beast(expr='smile'){
+ const e=expr==='happy'?`<path d="M58 66q8 -9 16 0M94 66q8 -9 16 0" fill="none" stroke="${INK}" stroke-width="3.4"/>`:expr==='worry'?`<ellipse cx="66" cy="68" rx="7" ry="8" fill="${INK}"/><ellipse cx="102" cy="68" rx="7" ry="8" fill="${INK}"/><circle cx="68" cy="65" r="2.6" fill="#fff"/><circle cx="104" cy="65" r="2.6" fill="#fff"/><path d="M56 52l16 4M112 52l-16 4" stroke="${INK}" stroke-width="2.6"/>`:`<ellipse cx="66" cy="68" rx="7" ry="8" fill="${INK}"/><ellipse cx="102" cy="68" rx="7" ry="8" fill="${INK}"/><circle cx="68" cy="65" r="2.6" fill="#fff"/><circle cx="104" cy="65" r="2.6" fill="#fff"/>`;
+ return sv(`<path d="M20 70 C2 60 4 34 22 30 C28 44 34 52 40 56Z" fill="#ffe3b3" stroke="${INK}" stroke-width="2.8"/><path d="M148 70 C166 60 164 34 146 30 C140 44 134 52 128 56Z" fill="#ffe3b3" stroke="${INK}" stroke-width="2.8"/>
+ <path d="M30 120 C18 96 24 40 84 34 C144 40 150 96 138 120 C130 140 38 140 30 120Z" fill="#fff4dc" stroke="${INK}" stroke-width="3"/>
+ ${[40,60,84,108,128].map(x=>`<path d="M${x-10} ${x%3?40:44} q10 -14 20 0" fill="#fff4dc" stroke="${INK}" stroke-width="2.6"/>`).join('')}
+ <path d="M60 24 L52 4 L72 20Z M108 24 L116 4 L96 20Z" fill="#ffb84d" stroke="${INK}" stroke-width="2.6"/>
+ ${e}<ellipse cx="84" cy="84" rx="10" ry="7" fill="#ffc9d6" stroke="${INK}" stroke-width="2.4"/><path d="M78 96q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.4"/>
+ <ellipse cx="52" cy="84" rx="8" ry="4.5" fill="#ff9fb8" opacity=".7"/><ellipse cx="116" cy="84" rx="8" ry="4.5" fill="#ff9fb8" opacity=".7"/>
+ <path d="M70 126 v14 M98 126 v14" stroke="${INK}" stroke-width="3"/><circle cx="84" cy="120" r="7" fill="#c0c4d6" stroke="${INK}" stroke-width="2.4"/><path d="M84 127 q10 8 28 6" fill="none" stroke="#8a8fa8" stroke-width="4" stroke-dasharray="6 3"/>`,'0 0 168 146');
+}
+CH.g=beast;CHN.g='毛球獸';
+Object.assign(BG,{forest:'linear-gradient(#c9f2d9,#e8ffe9 55%,#b9e6a8)',dungeon:'linear-gradient(#3b3458,#5a4f7a 60%,#2a2540)',sky:'linear-gradient(#8fd3ff,#d9f0ff 60%,#fff6e0)',city:'linear-gradient(#ffd6a8,#ffb3c8 55%,#9d86ef)'});
+
+/* ===== 見習篇：南一三上 第9單元「圓」 ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fix=n=>Math.round(n*100)/100;
+const C1='#7c5cff',C2='#ff5c8a',C3='#ffb020',C4='#20b486';
+const tag=(x,y,t,c=C2)=>`<rect x="${x-t.length*4.6-8}" y="${y-13}" width="${t.length*9.2+16}" height="22" rx="8" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="14" font-weight="900" fill="${c}">${t}</text>`;
+/* 圖：魔法陣的各部位 */
+function partsPic(hi){const r=62;let g=`<g transform="translate(110 80)"><circle r="${r}" fill="#f4f0ff" stroke="${hi==='周'?C2:C1}" stroke-width="${hi==='周'?7:3.5}"/>`;
+ if(hi==='心')g+=`<circle r="7" fill="${C2}"/><circle r="13" fill="none" stroke="${C2}" stroke-width="2" stroke-dasharray="3 3"/>`;else g+=`<circle r="4" fill="${C1}"/>`;
+ if(hi==='半')g+=`<path d="M0 0L${r*.8} ${-r*.6}" stroke="${C2}" stroke-width="5"/><circle cx="${r*.8}" cy="${-r*.6}" r="4" fill="${C2}"/>`;
+ if(hi==='直')g+=`<path d="M${-r*.94} ${r*.34}L${r*.94} ${-r*.34}" stroke="${C2}" stroke-width="5"/><circle cx="${-r*.94}" cy="${r*.34}" r="4" fill="${C2}"/><circle cx="${r*.94}" cy="${-r*.34}" r="4" fill="${C2}"/>`;
+ return sv(g+'</g>','0 0 220 160');}
+/* 圖：哪一個是圓形（甲乙丙丁） */
+const SHAPES={circle:`<circle r="30" fill="#ffd0e2" stroke="${INK}" stroke-width="3"/>`,oval:`<ellipse rx="36" ry="24" fill="#d9ccff" stroke="${INK}" stroke-width="3"/>`,
+ octa:`<path d="${[...Array(8)].map((_,i)=>{const a=(i+.5)*Math.PI/4;return (i?'L':'M')+(31*Math.cos(a)).toFixed(1)+' '+(31*Math.sin(a)).toFixed(1)}).join('')}Z" fill="#c9f2d9" stroke="${INK}" stroke-width="3"/>`,
+ rsq:`<rect x="-28" y="-28" width="56" height="56" rx="16" fill="#fff0b3" stroke="${INK}" stroke-width="3"/>`,egg:`<path d="M0 -32C22 -32 28 4 26 14C22 30 -22 30 -26 14C-28 4 -22 -32 0 -32Z" fill="#cfe8ff" stroke="${INK}" stroke-width="3"/>`};
+const LB=['甲','乙','丙','丁'];
+function shapesPic(order){return sv(order.map((k,i)=>`<g transform="translate(${36+i*72} 42)">${SHAPES[k]}</g><text x="${36+i*72}" y="98" text-anchor="middle" font-size="16" font-weight="900" fill="${INK}">${LB[i]}</text>`).join(''),'0 0 290 108');}
+/* 圖：三條線段，哪條是直徑 */
+function linesPic(order){const r=66,cx=110,cy=82;const L={dia:[[-r*.97,r*.25],[r*.97,-r*.25]],chord:[[-r*.85,-r*.53],[r*.6,-r*.8]],rad:[[0,0],[r*.3,r*.93]]};
+ let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f8f5ff" stroke="${C1}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;const cols=[C2,C3,C4];
+ order.forEach((k,i)=>{const [a,b]=L[k];g+=`<path d="M${cx+a[0]} ${cy+a[1]}L${cx+b[0]} ${cy+b[1]}" stroke="${cols[i]}" stroke-width="4.5"/>`;const mx=cx+(a[0]+b[0])/2+(k==='rad'?14:0),my=cy+(a[1]+b[1])/2+(k==='chord'?-12:k==='dia'?16:0);g+=`<text x="${mx}" y="${my}" text-anchor="middle" font-size="16" font-weight="900" fill="${cols[i]}" stroke="#fff" stroke-width="4" paint-order="stroke">${LB[i]}</text>`;});
+ return sv(g,'0 0 220 164');}
+/* 圖：釘子＋繩子畫圓 */
+function ropePic(n){return sv(`<g transform="translate(110 82)"><circle r="62" fill="none" stroke="${C1}" stroke-width="3" stroke-dasharray="6 5"/><path d="M0 0L52 -34" stroke="#b07a4a" stroke-width="3.5"/><circle r="6" fill="#8a8fa8" stroke="${INK}" stroke-width="2"/><g transform="translate(52 -34)"><path d="M-4 -14 L4 -14 L2 6 L-2 6Z" fill="#ff8fb8" stroke="${INK}" stroke-width="2"/></g></g>${tag(78,52,'繩長 '+n+' 公分')}`,'0 0 220 160');}
+/* 圖：兩個大小不同的圓 */
+function twoCirclesPic(a,b){return sv(`<g transform="translate(62 70)"><circle r="${a*5}" fill="#ffd0e2" stroke="${INK}" stroke-width="3"/><path d="M0 0H${a*5}" stroke="${C2}" stroke-width="3"/><circle r="3" fill="${INK}"/></g>${tag(62,140,'半徑 '+a+' 公分')}<g transform="translate(166 70)"><circle r="${b*5}" fill="#d9ccff" stroke="${INK}" stroke-width="3"/><path d="M0 0H${b*5}" stroke="${C1}" stroke-width="3"/><circle r="3" fill="${INK}"/></g>${tag(166,140,'半徑 '+b+' 公分',C1)}`,'0 0 230 156');}
+/* 圖：半徑或直徑標示 */
+function rdPic(k,v){const r=60;return sv(`<g transform="translate(110 76)">${magicCircle(r,C1)}${k==='r'?`<path d="M0 0H${r}" stroke="${C2}" stroke-width="5"/>`:`<path d="M${-r} 0H${r}" stroke="${C2}" stroke-width="5"/>`}<circle r="4" fill="${C2}"/></g>${tag(k==='r'?140:110,62,(k==='r'?'半徑 ':'直徑 ')+v+' 公分')}`,'0 0 220 150');}
+/* 圖：圓內三條線段（比長短） */
+function longestPic(order){const r=64,cx=110,cy=80;const L={dia:[[-r,0],[r,0]],ch1:[[-r*.8,-r*.6],[r*.8,-r*.6]],ch2:[[-r*.5,r*.87],[r*.95,r*.3]]};const cols=[C2,C3,C4];
+ let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f8f5ff" stroke="${C1}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;
+ order.forEach((k,i)=>{const [a,b]=L[k];g+=`<path d="M${cx+a[0]} ${cy+a[1]}L${cx+b[0]} ${cy+b[1]}" stroke="${cols[i]}" stroke-width="4.5"/><text x="${cx+(a[0]+b[0])/2}" y="${cy+(a[1]+b[1])/2-7}" text-anchor="middle" font-size="16" font-weight="900" fill="${cols[i]}" stroke="#fff" stroke-width="4" paint-order="stroke">${LB[i]}</text>`;});
+ return sv(g,'0 0 220 160');}
+/* 圖：圓規 */
+function compassPic(open,draw){const s=22,x0=20,y=118;let g=`<rect x="10" y="${y}" width="200" height="24" rx="4" fill="#fff3bf" stroke="${INK}" stroke-width="2"/>`;
+ for(let i=0;i<=8;i++)g+=`<path d="M${x0+i*s} ${y}v${i%1?6:10}" stroke="${INK}" stroke-width="1.6"/><text x="${x0+i*s}" y="${y+21}" font-size="9" text-anchor="middle" font-weight="800" fill="${INK}">${i}</text>`;
+ const a=x0,b=x0+open*s,top=y-70;
+ if(draw)g+=`<circle cx="${a}" cy="${y-2}" r="${open*s}" fill="none" stroke="${C1}" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7"/>`;
+ g+=`<path d="M${a} ${y-2}L${(a+b)/2} ${top}L${b} ${y-2}" fill="none" stroke="#8a8fa8" stroke-width="6" stroke-linejoin="round"/><path d="M${a} ${y-2}L${(a+b)/2} ${top}" stroke="#c0c4d6" stroke-width="2.5"/><circle cx="${(a+b)/2}" cy="${top}" r="7" fill="${C2}" stroke="${INK}" stroke-width="2"/><path d="M${(a+b)/2} ${top-7}v-12" stroke="${INK}" stroke-width="4"/>`;
+ g+=`<path d="M${a} ${y-2}l-3 -8h6z" fill="${INK}"/><path d="M${b} ${y-2}l-4 -9h8z" fill="${C3}" stroke="${INK}" stroke-width="1.4"/>`;
+ g+=`<path d="M${a} ${y-30}H${b}" stroke="${C2}" stroke-width="2" stroke-dasharray="4 3"/><text x="${(a+b)/2}" y="${y-36}" text-anchor="middle" font-size="12" font-weight="900" fill="${C2}">張開 ${open} 公分</text>`;
+ return sv(g,'-60 0 300 150');}
+/* 圖：一排圓 */
+function rowPic(n,r,box){const s=Math.min(30,200/(n*2*r))*r,W=n*2*s,x0=110-W/2,y=60;let g='';
+ if(box)g+=`<rect x="${x0}" y="${y-s}" width="${W}" height="${2*s}" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/>`;
+ for(let i=0;i<n;i++)g+=`<circle cx="${x0+s+i*2*s}" cy="${y}" r="${s}" fill="${['#ffd0e2','#d9ccff','#c9f2d9','#fff0b3','#cfe8ff'][i%5]}" stroke="${INK}" stroke-width="2.5"/><circle cx="${x0+s+i*2*s}" cy="${y}" r="2.6" fill="${INK}"/>`;
+ g+=`<path d="M${x0+s} ${y}H${x0+2*s}" stroke="${C2}" stroke-width="3"/>`+tag(x0+s*1.5+10,y-s-14,'半徑 '+r+' 公分');
+ return sv(g,'0 0 220 120');}
+function squareInPic(a){return sv(`<rect x="50" y="10" width="120" height="120" fill="#fffaf0" stroke="${INK}" stroke-width="3"/><circle cx="110" cy="70" r="60" fill="#ffd0e2" stroke="${C1}" stroke-width="3"/><circle cx="110" cy="70" r="3" fill="${INK}"/>${tag(110,146,'邊長 '+a+' 公分')}`,'0 0 220 160');}
+function bigSmallPic(d){return sv(`<circle cx="110" cy="72" r="64" fill="#f4f0ff" stroke="${C1}" stroke-width="3"/><circle cx="78" cy="72" r="32" fill="#ffd0e2" stroke="${INK}" stroke-width="2.5"/><circle cx="142" cy="72" r="32" fill="#c9f2d9" stroke="${INK}" stroke-width="2.5"/><path d="M46 72H174" stroke="${C2}" stroke-width="2" stroke-dasharray="4 3"/>${tag(110,152,'大圓直徑 '+d+' 公分')}`,'0 0 220 166');}
+function touchPic(r){return sv(`<circle cx="66" cy="62" r="44" fill="#ffd0e2" stroke="${INK}" stroke-width="3"/><circle cx="154" cy="62" r="44" fill="#d9ccff" stroke="${INK}" stroke-width="3"/><circle cx="66" cy="62" r="4" fill="${INK}"/><circle cx="154" cy="62" r="4" fill="${INK}"/><path d="M66 62H154" stroke="${C2}" stroke-width="3" stroke-dasharray="5 4"/><text x="110" y="54" text-anchor="middle" font-size="16" font-weight="900" fill="${C2}">?</text>${tag(110,128,'兩個圓的半徑都是 '+r+' 公分')}`,'0 0 220 142');}
+function compareSegPic(longA){const a=longA?150:104,b=longA?104:150;return sv(`<text x="10" y="34" font-size="15" font-weight="900" fill="${C2}">甲</text><path d="M34 30H${34+a}" stroke="${C2}" stroke-width="5"/><text x="10" y="84" font-size="15" font-weight="900" fill="${C1}">乙</text><path d="M34 80H${34+b}" stroke="${C1}" stroke-width="5"/><path d="M34 110 L${34+a/2} 64" stroke="#8a8fa8" stroke-width="4" opacity=".0"/>`,'0 0 220 100');}
+
+/* 實驗室 */
+const LAB3={
+ ep1:{title:'魔法陣解剖室',intro:'點每一個按鈕，看看魔法陣的每個部位叫什麼名字。',opts:[{k:'心',l:'圓心'},{k:'周',l:'圓周'},{k:'半',l:'半徑'},{k:'直',l:'直徑'}],
+  draw:k=>partsPic(k),
+  note:k=>({心:'<b>圓心</b>：圓的正中間那一點。畫圓的時候，圓規的針尖就插在這裡。',周:'<b>圓周</b>：圓外面那一圈彎彎的線。',半:'<b>半徑</b>：從圓心連到圓周上的直線。',直:'<b>直徑</b>：穿過圓心、兩端都碰到圓周的直線。'})[k],
+  ask:{q:'從圓心連到圓周的那條直線，叫做什麼？',o:['半徑','直徑','圓周'],a:0,good:'答對了！「半」徑只有直徑的一半長。'}},
+ ep2:{title:'半徑量量看',intro:'從圓心連到圓周上不同的點，每一條都量量看。',opts:[1,2,3,4].map(i=>({k:i,l:'第 '+i+' 條'})),
+  draw:k=>{const r=60;let g=`<g transform="translate(110 76)"><circle r="${r}" fill="#f4f0ff" stroke="${C1}" stroke-width="3"/>`;for(let i=1;i<=k;i++){const a=[-.6,1.1,2.4,3.6][i-1];g+=`<path d="M0 0L${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}" stroke="${[C2,C3,C4,'#5aa8e8'][i-1]}" stroke-width="4"/>`;}return sv(g+`<circle r="4" fill="${INK}"/></g><text x="110" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="${C2}">每一條都是 5 公分！</text>`,'0 0 220 170');},
+  note:k=>k<4?'再點下一條，量量看是不是一樣長？':'同一個圓，<b>半徑都一樣長</b>。圓周上有好多好多點，所以半徑可以畫<b>無數條</b>。兩條半徑接成一直線，就是一條<b>直徑</b>：直徑 ＝ 半徑 × 2。',
+  ask:{q:'同一個圓裡，可以畫出幾條半徑？',o:['無數條','只有 1 條','只有 2 條'],a:0,good:'答對了！而且每一條都一樣長。'}},
+ ep3:{title:'魔法圓規練習場',intro:'把圓規張開不同的長度，看看能畫出多大的圓。',opts:[2,3,4].map(n=>({k:n,l:'張開 '+n+' 公分'})),
+  draw:k=>compassPic(k,true),
+  note:k=>`圓規的<b>針尖</b>插在圓心，<b>筆尖</b>轉一圈就畫出圓。兩腳張開 ${k} 公分，畫出來的圓<b>半徑就是 ${k} 公分</b>，直徑是 ${k*2} 公分。`,
+  ask:{q:'畫圓的時候，圓規的針尖要放在哪裡？',o:['圓心','圓周上','隨便哪裡都可以'],a:0,good:'答對了！針尖固定在圓心，筆尖到針尖的距離就是半徑。'}},
+ ep4:{title:'魔法陣排排站',intro:'把一樣大的魔法陣排成一排，看看一共有多長。',opts:[2,3,4].map(n=>({k:n,l:n+' 個圓'})),
+  draw:k=>rowPic(k,2,true),
+  note:k=>`${k} 個一樣大的圓排成一排，長度就是 <b>${k} 個直徑</b>。半徑 2 公分，直徑 4 公分，所以長 ${k} × 4 ＝ <b>${k*4} 公分</b>。`,
+  ask:{q:'3 個一樣大的圓排一排，長度是幾個直徑？',o:['3 個直徑','3 個半徑','6 個直徑'],a:0,good:'答對了！也可以說是 6 個半徑。'}}
+};
+const mk=(who,teach,gen)=>({who,teach,gen});
+const st=(q,o,h)=>({q,o,a:0,h});
+const sh=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+/* ---------- 第1話 ---------- */
+const EP1={id:1,title:'魔法陣的祕密',sub:'認識圓・圓心・圓周',
+ open:[
+  {bg:'room',cap:'放學後的練習室。',c:[['h','worry','',50]],b:[['h','數學課教到「圓」了⋯⋯圓心、圓周、半徑、直徑，好多名字喔！']]},
+  {bg:'flash',fx:'flash',c:[['h','surprise','',50]],b:[['h','咦？鏡子裡出現一個發光的圓⋯⋯哇啊！']]},
+  {bg:'stage',cap:'魔法王國・歐蕾娜　星光廣場',c:[['l','calm','staff',62],['h','surprise','',24]],b:[['l','歡迎妳，小小的見習練習生。'],['h','這裡是哪裡？']]},
+  {bg:'stage',c:[['p','happy','',72],['h','think','',30]],b:[['p','這裡的魔法都藏在「圓」裡面噗！'],['h','所以我要先認識圓？']]},
+  {bg:'magic',fx:'circle',c:[['l','calm','',30]],b:[['l','每一個魔法陣都是圓。先來認識它的每個部位。']]}],
+ lab:LAB3.ep1,
+ mid:[{bg:'magic',fx:'sparkle',c:[['h','happy','fist',30],['p','happy','',74]],b:[['h','圓心在正中間，圓周是外面那一圈！'],['p','半徑和直徑都是直直的線噗！']]}],
+ card:{title:'見習咒語①：圓的部位',lines:['<b>圓心</b>：圓的正中間那一點','<b>圓周</b>：圓外面那一圈彎彎的線','<b>半徑</b>：圓心連到圓周的直線；<b>直徑</b>：穿過圓心、兩端都在圓周上的直線']},
+ missions:[
+  mk('p','圓形是圓圓的，沒有角，從中間到邊邊每個地方都一樣遠噗！扁扁的蛋形、有角的形狀都不是圓形噗！',()=>{const others=sh(['oval','octa','rsq','egg']).slice(0,3);const order=sh(['circle',...others]);const ci=order.indexOf('circle');return {t:'舞台上有四個魔法陣，哪一個才是真正的「圓形」？',pic:shapesPic(order),
+   steps:[st('圓形有沒有角？',['沒有角','有 4 個角','有 8 個角'],'噗噗：圓形滑滑的，摸起來沒有尖尖的角噗！')],choice:LB,ca:ci,why:`${LB[ci]}是圓形，其他的有角或扁扁的`,check:'哪一個沒有角、也不是扁扁的？'};}),
+  mk('l','圓的正中間叫「圓心」，外面那一圈叫「圓周」。從圓心連到圓周的直線叫「半徑」，穿過圓心、兩端都碰到圓周的直線叫「直徑」。',()=>{const k=pick(['心','周','半','直']);const nm={心:'圓心',周:'圓周',半:'半徑',直:'直徑'};const o=['圓心','圓周','半徑','直徑'];return {t:'魔法陣上粉紅色的地方，叫做什麼？',pic:partsPic(k),
+   steps:[st('粉紅色的是「點」、「彎彎的線」還是「直直的線」？',[k==='心'?'一個點':k==='周'?'彎彎的線':'直直的線',k==='心'?'彎彎的線':'一個點',k==='直'||k==='半'?'彎彎的線':'直直的線'],'露米娜老師：先看它的形狀，就能縮小範圍。')],choice:o,ca:o.indexOf(nm[k]),why:`粉紅色的是${nm[k]}`,check:'它有沒有穿過圓心？是點還是線？'};}),
+  mk('p','直徑一定要「穿過圓心」，而且兩頭都要碰到圓周噗！只碰到一邊的是半徑；沒有穿過圓心的不是直徑噗！',()=>{const order=sh(['dia','chord','rad']);const di=order.indexOf('dia');return {t:'魔法陣裡有三條線，哪一條是「直徑」？',pic:linesPic(order),
+   steps:[st('直徑一定要經過哪裡？',['圓心','圓周的最上面','隨便哪裡'],'噗噗：看看哪一條線有經過正中間的黑點噗！')],choice:['甲','乙','丙'],ca:di,why:`${['甲','乙','丙'][di]}穿過圓心，兩端都在圓周上，是直徑`,check:'哪一條穿過正中間的圓心？'};}),
+  mk('l','以前的人用一根釘子和一條繩子畫圓：釘子固定在圓心，拉直繩子繞一圈。繩子有多長，畫出來的圓半徑就有多長。',()=>{const n=pick([3,4,5,6,8,10]);return {t:`噗噗把釘子釘在地上，綁一條 ${n} 公分的繩子，拉直繞一圈畫出魔法陣。這個魔法陣的半徑是幾公分？`,pic:ropePic(n),
+   steps:[st('釘子的位置是圓的什麼？',['圓心','圓周','直徑'],'露米娜老師：釘子固定不動，在正中間。'),st('繩子是從哪裡連到哪裡？',['從圓心到圓周','從圓周到圓周','穿過圓心'],'露米娜老師：一頭在釘子，一頭在畫出來的線上。')],ans:n,unit:'公分',why:`繩子從圓心連到圓周，就是半徑，${n} 公分`};}),
+  mk('p','兩個魔法陣誰比較大，要看「半徑」噗！半徑越長，圓就越大噗！',()=>{let a=R(4,9),b=R(4,9);while(a===b)b=R(4,9);return {t:'兩個魔法陣，哪一個比較大？',pic:twoCirclesPic(a,b),
+   steps:[st('圓的大小要看什麼？',['半徑的長短','圓心的位置','顏色'],'噗噗：半徑越長，圓就撐得越大噗！')],choice:['粉紅色的魔法陣','紫色的魔法陣','一樣大'],ca:a>b?0:1,why:`半徑 ${Math.max(a,b)} 公分比 ${Math.min(a,b)} 公分長，所以${a>b?'粉紅色':'紫色'}的比較大`,check:'比比看兩個半徑，哪一個比較長？'};})],
+ between:[
+  [{bg:'magic',c:[['h','happy','',30],['p','happy','',74]],b:[['h','找到真正的圓了！'],['p','接下來考考妳圓的部位噗！']]}],
+  [{bg:'magic',c:[['l','calm','',50]],b:[['l','很好。接下來，分辨直徑。直徑有一個規則一定要記住。']]}],
+  [{bg:'stage',c:[['p','smile','',30],['h','think','',72]],b:[['p','噗噗會用釘子和繩子畫圓噗！'],['h','真的嗎？畫給我看！']]}],
+  [{bg:'night',c:[['r','cool','',62],['h','surprise','',24]],b:[['r','我是流星團的夜璃。我的魔法陣比妳的大，對吧？'],['h','是這樣嗎？']]}]],
+ end:[{bg:'stage',fx:'sparkle',c:[['h','laugh','fist',35],['r','worry','',72]],b:[['h','我會比了！看半徑就知道！'],['r','⋯⋯哼。']]},
+  {bg:'stage',c:[['l','smile','staff',50]],b:[['l','妳認識圓了。下一課：半徑和直徑的祕密。']]},
+  {bg:'night',cap:'第一話　完',c:[['p','happy','',50]],b:[['p','下一話見噗！']]}]};
+/* ---------- 第2話 ---------- */
+const EP2={id:2,title:'半徑和直徑',sub:'半徑都一樣長・直徑＝半徑×2',
+ open:[{bg:'magic',cap:'魔法陣教室。',c:[['l','calm','staff',30],['h','think','',72]],b:[['l','同一個魔法陣，從圓心連到圓周，每一條都一樣長嗎？'],['h','嗯⋯⋯不知道耶。']]},
+  {bg:'magic',c:[['p','smile','',50]],b:[['p','量量看就知道噗！']]}],
+ lab:LAB3.ep2,
+ mid:[{bg:'magic',fx:'sparkle',c:[['h','surprise','',30],['l','smile','',72]],b:[['h','每一條都一樣長！'],['l','對。而且兩條半徑接成一直線，就是直徑。所以直徑是半徑的 2 倍。']]}],
+ card:{title:'見習咒語②：半徑和直徑',lines:['同一個圓，<b>半徑都一樣長</b>，可以畫無數條','<b>直徑 ＝ 半徑 × 2</b>；<b>半徑 ＝ 直徑 ÷ 2</b>','<b>直徑是圓裡面最長的直線</b>']},
+ missions:[
+  mk('p','兩條半徑接在一起、穿過圓心，就變成一條直徑噗！所以直徑是半徑的 2 倍，用「半徑 × 2」噗！',()=>{const r=R(2,12);return {t:`魔法陣的半徑是 ${r} 公分，直徑是幾公分？`,pic:rdPic('r',r),
+   steps:[st('直徑是幾條半徑接起來？',['2 條','1 條','3 條'],'噗噗：從這邊的圓周到圓心一條，圓心到那邊的圓周又一條噗！'),st('直徑怎麼算？',[`${r} × 2`,`${r} ÷ 2`,`${r} ＋ 2`],'噗噗：2 條一樣長的半徑，就是 × 2 噗！')],ans:r*2,unit:'公分',why:`${r} × 2 ＝ ${r*2}`};}),
+  mk('l','反過來，知道直徑要找半徑，就把直徑分成一樣長的兩半：直徑 ÷ 2。',()=>{const d=pick([4,6,8,10,12,14,16,18,20]);return {t:`魔法陣的直徑是 ${d} 公分，半徑是幾公分？`,pic:rdPic('d',d),
+   steps:[st('半徑是直徑的？',['一半','2 倍','一樣長'],'露米娜老師：「半」徑，就是一半。'),st('半徑怎麼算？',[`${d} ÷ 2`,`${d} × 2`,`${d} － 2`],'露米娜老師：分成一樣長的兩半，用除以 2。')],ans:d/2,unit:'公分',why:`${d} ÷ 2 ＝ ${d/2}`};}),
+  mk('p','圓裡面所有的直線中，穿過圓心的「直徑」最長噗！沒穿過圓心的線都比較短噗！',()=>{const order=sh(['dia','ch1','ch2']);const di=order.indexOf('dia');return {t:'魔法陣裡有三條直線，哪一條最長？',pic:longestPic(order),
+   steps:[st('圓裡面最長的直線是？',['直徑','半徑','隨便一條'],'噗噗：找找看哪一條穿過正中間的圓心噗！')],choice:['甲','乙','丙'],ca:di,why:`${['甲','乙','丙'][di]}穿過圓心，是直徑，所以最長`,check:'哪一條穿過圓心？'};}),
+  mk('l','同一個圓，每一條半徑都一樣長——不管畫在哪個方向。這題不用計算，想清楚規則就好。',()=>{const r=R(3,9);return {t:`同一個魔法陣裡，星夏畫了一條 ${r} 公分的半徑，噗噗在另一個方向也畫了一條半徑。噗噗畫的半徑是幾公分？`,pic:rdPic('r',r),
+   steps:[st('同一個圓的半徑，長度有什麼特別？',['每一條都一樣長','每一條都不一樣','越右邊越長'],'露米娜老師：剛剛的實驗量過了——每一條都一樣。')],ans:r,unit:'公分',why:`同一個圓的半徑都一樣長，也是 ${r}`,check:'同一個圓的半徑，長度會不會不一樣？'};}),
+  mk('p','從圓心走到圓周，走的就是一條半徑噗！題目給的是直徑，要先 ÷ 2 噗！',()=>{const d=pick([8,10,12,16,20,24]);return {t:`大魔法陣的直徑是 ${d} 公尺。噗噗從圓心飛到圓周，要飛幾公尺？`,pic:rdPic('d',d).replace('公分','公尺'),
+   steps:[st('從圓心飛到圓周，飛的是？',['一條半徑','一條直徑','一整圈圓周'],'噗噗：從正中間到邊邊，就是半徑噗！'),st('怎麼算？',[`${d} ÷ 2`,`${d} × 2`,`${d}`],'噗噗：半徑是直徑的一半噗！')],ans:d/2,unit:'公尺',why:`${d} ÷ 2 ＝ ${d/2}`};})],
+ between:[[{bg:'magic',c:[['h','happy','fist',30],['p','happy','',74]],b:[['h','半徑 × 2 就是直徑！'],['p','反過來呢噗？']]}],
+  [{bg:'night',c:[['r','smile','',62],['h','think','',24]],b:[['r','考妳：圓裡面哪一條線最長？']]}],
+  [{bg:'magic',c:[['l','calm','',50]],b:[['l','有個陷阱題。想清楚再回答。']]}],
+  [{bg:'sky',c:[['p','happy','',50]],b:[['p','噗噗要飛到大魔法陣的邊邊去噗！']]}]],
+ end:[{bg:'magic',fx:'sparkle',c:[['h','laugh','fist',35],['p','happy','',75]],b:[['h','半徑和直徑我都會了！'],['p','好棒噗！']]},
+  {bg:'magic',c:[['l','smile','staff',50]],b:[['l','下一課，要給妳一樣重要的魔法道具。']]},
+  {bg:'night',cap:'第二話　完',c:[['p','surprise','',50]],b:[['p','是什麼噗？下一話見！']]}]};
+/* ---------- 第3話 ---------- */
+const EP3={id:3,title:'魔法圓規',sub:'用圓規畫圓・比較長短',
+ open:[{bg:'magic',cap:'魔法道具室。',c:[['l','smile','staff',30],['h','surprise','',72]],b:[['l','這是「魔法圓規」，可以畫出任何大小的魔法陣。'],['h','好酷！']]},
+  {bg:'magic',c:[['p','smile','',50]],b:[['p','一腳是針尖，一腳是筆尖噗！']]}],
+ lab:LAB3.ep3,
+ mid:[{bg:'magic',fx:'sparkle',c:[['l','calm','',50]],b:[['l','針尖插在圓心，兩腳張開的距離就是半徑。要畫多大的圓，就先想好半徑。']]}],
+ card:{title:'見習咒語③：魔法圓規',lines:['<b>針尖</b>插在圓心，<b>筆尖</b>轉一圈畫圓','兩腳張開的距離 ＝ <b>半徑</b>','要畫直徑幾公分的圓，圓規要張開 <b>直徑 ÷ 2</b>']},
+ missions:[
+  mk('p','要畫半徑幾公分的圓，圓規就張開幾公分噗！因為兩腳的距離就是半徑噗！',()=>{const r=R(2,8);return {t:`要畫一個半徑 ${r} 公分的魔法陣，圓規要張開幾公分？`,pic:compassPic(Math.min(r,6),false).replace(/張開 \d+ 公分/,'張開 ? 公分'),
+   steps:[st('圓規兩腳之間的距離，是圓的什麼？',['半徑','直徑','圓周'],'噗噗：針尖在圓心，筆尖在圓周，中間就是半徑噗！')],ans:r,unit:'公分',why:`兩腳張開的距離就是半徑，${r} 公分`};}),
+  mk('l','這次題目給的是直徑。圓規張開的是半徑，所以要先把直徑 ÷ 2。',()=>{const d=pick([4,6,8,10,12]);return {t:`要畫一個直徑 ${d} 公分的魔法陣，圓規要張開幾公分？`,pic:compassPic(d/2,false).replace(/張開 [\d.]+ 公分/,'張開 ? 公分'),
+   steps:[st('圓規張開的距離是？',['半徑','直徑','圓周'],'露米娜老師：兩腳的距離是半徑。'),st('怎麼算？',[`${d} ÷ 2`,`${d} × 2`,`${d}`],'露米娜老師：半徑是直徑的一半。')],ans:d/2,unit:'公分',why:`${d} ÷ 2 ＝ ${d/2}`};}),
+  mk('p','圓規張開幾公分，就是半徑幾公分噗！題目問直徑，記得再 × 2 噗！',()=>{const n=R(2,6);return {t:`噗噗把圓規張開 ${n} 公分畫了一個圓。這個圓的直徑是幾公分？`,pic:compassPic(n,true),
+   steps:[st('圓規張開的 '+n+' 公分是？',['半徑','直徑','圓周'],'噗噗：兩腳距離是半徑噗！'),st('直徑怎麼算？',[`${n} × 2`,`${n} ÷ 2`,`${n} ＋ 2`],'噗噗：直徑是半徑的 2 倍噗！')],ans:n*2,unit:'公分',why:`${n} × 2 ＝ ${n*2}`};}),
+  mk('l','沒有標出圓心的杯墊，要怎麼找圓心？把它對折，再換一個方向對折，兩條折痕交叉的地方，就是圓心。',()=>{const o=['圓心','圓周','直徑的一端'];return {t:'星夏把圓形杯墊對折，再換個方向對折。打開後，兩條折痕交叉的點是什麼？',pic:sv(`<circle cx="110" cy="72" r="62" fill="#fff0f6" stroke="${INK}" stroke-width="3"/><path d="M48 72H172M110 10V134" stroke="${C1}" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="110" cy="72" r="6" fill="${C2}"/><text x="124" y="64" font-size="15" font-weight="900" fill="${C2}">?</text>`,'0 0 220 146'),
+   steps:[st('對折的折痕，會經過圓的哪裡？',['正中間','邊邊','不一定'],'露米娜老師：對折後兩邊一樣大，所以折痕剛好切過正中間。')],choice:o,ca:0,why:'兩條折痕都經過圓的正中間，交叉的點就是圓心',check:'兩條折痕都經過哪裡？'};}),
+  mk('p','圓規還能比長短噗！先把圓規張開量好甲線段，不要動它，再拿去比乙線段。筆尖超過乙的尾巴，表示甲比較長噗！',()=>{const longA=Math.random()<.5;return {t:`星夏用圓規量好甲線段的長度，不改變張開的大小，再放到乙線段上：筆尖${longA?'超過了':'沒有碰到'}乙線段的另一頭。哪一條線段比較長？`,pic:compareSegPic(longA),
+   steps:[st('圓規量好甲之後，兩腳的距離代表？',['甲線段的長度','乙線段的長度','圓的直徑'],'噗噗：圓規張開的距離，就是剛剛量的甲噗！')],choice:['甲比較長','乙比較長','一樣長'],ca:longA?0:1,why:longA?'筆尖超過乙的另一頭，表示甲比乙長':'筆尖沒碰到乙的另一頭，表示甲比乙短，乙比較長',check:'筆尖有沒有超過乙的另一頭？'};})],
+ between:[[{bg:'magic',c:[['h','happy','',30],['p','happy','',74]],b:[['h','畫出來了！'],['p','這次題目給的是直徑噗⋯⋯']]}],
+  [{bg:'magic',c:[['p','smile','',50]],b:[['p','噗噗也來畫一個噗！']]}],
+  [{bg:'city',c:[['h','think','',30],['l','calm','',72]],b:[['h','咖啡店的杯墊沒有標圓心耶。'],['l','用摺的就找得到。']]}],
+  [{bg:'night',c:[['r','cool','',62],['h','surprise','',24]],b:[['r','我的魔杖比妳的長。不信？用妳的圓規量量看。']]}]],
+ end:[{bg:'stage',fx:'sparkle',c:[['h','laugh','fist',35],['r','smile','',72]],b:[['h','用圓規量，一下就知道了！'],['r','⋯⋯妳越來越厲害了。']]},
+  {bg:'stage',c:[['l','smile','staff',50]],b:[['l','最後一課：用妳學會的一切，蓋出演唱會的舞台。']]},
+  {bg:'night',cap:'第三話　完',c:[['p','happy','',50]],b:[['p','最終話見噗！']]}]};
+/* ---------- 第4話 ---------- */
+const EP4={id:4,title:'圓圓大作戰',sub:'圓的綜合應用',
+ open:[{bg:'city',cap:'演唱會前一天。',c:[['h','happy','',30],['r','smile','',72]],b:[['h','流星團也要一起表演嗎？'],['r','嗯，我們一起蓋舞台吧。']]},
+  {bg:'stage',c:[['p','worry','',50]],b:[['p','舞台上要排好多個魔法陣噗⋯⋯要多大的空間呢？']]}],
+ lab:LAB3.ep4,
+ mid:[{bg:'stage',fx:'sparkle',c:[['l','smile','staff',50]],b:[['l','一樣大的圓排一排，長度就是「幾個直徑」。先把半徑變成直徑，再乘個數。']]}],
+ card:{title:'見習咒語④：圓排排站',lines:['<b>先畫出來</b>：看看線段是幾個半徑或直徑','一樣大的圓排一排：長度 ＝ <b>直徑 × 個數</b>','正方形裡剛好放一個圓：<b>邊長 ＝ 直徑</b>']},
+ missions:[
+  mk('p','3 個一樣大的魔法陣排成一排，剛好塞進長方形舞台噗！長方形的長，就是 3 個直徑噗！先把半徑 × 2 變直徑噗！',()=>{const r=R(2,6),n=pick([2,3,4]);return {t:`${n} 個半徑 ${r} 公尺的魔法陣排成一排，剛好放進長方形舞台。舞台的長是幾公尺？`,pic:rowPic(n,r,true).replace('公分','公尺'),
+   steps:[st('一個魔法陣的直徑是？',[`${r*2} 公尺`,`${r} 公尺`,`${r*4} 公尺`],'噗噗：半徑 × 2 噗！'),st(`舞台的長是幾個直徑？`,[`${n} 個`,`${n*2} 個`,'1 個'],`噗噗：數數看有幾個圓噗！`)],ans:r*2*n,unit:'公尺',why:`${r} × 2 ＝ ${r*2}，${r*2} × ${n} ＝ ${r*2*n}`};}),
+  mk('l','正方形裡剛好塞進一個圓，圓的兩邊剛好碰到正方形的兩邊。所以正方形的邊長，就等於圓的直徑。',()=>{const a=pick([6,8,10,12,14]);return {t:`邊長 ${a} 公分的正方形禮物盒裡，剛好放進一個圓形徽章。徽章的半徑是幾公分？`,pic:squareInPic(a),
+   steps:[st('正方形的邊長等於圓的？',['直徑','半徑','圓周'],'露米娜老師：圓從左邊碰到右邊，剛好一條直徑。'),st('半徑怎麼算？',[`${a} ÷ 2`,`${a} × 2`,`${a}`],'露米娜老師：半徑是直徑的一半。')],ans:a/2,unit:'公分',why:`直徑 ${a}，${a} ÷ 2 ＝ ${a/2}`};}),
+  mk('p','大魔法陣裡面並排兩個一樣大的小魔法陣噗！大圓的直徑，剛好是 2 個小圓的直徑噗！',()=>{const d=pick([8,12,16,20,24]);return {t:`大魔法陣的直徑是 ${d} 公分，裡面剛好並排兩個一樣大的小魔法陣。小魔法陣的半徑是幾公分？`,pic:bigSmallPic(d),
+   steps:[st('大圓的直徑是幾個小圓的直徑？',['2 個','1 個','4 個'],'噗噗：沿著虛線看，剛好排了兩個小圓噗！'),st('小圓的直徑是？',[`${d} ÷ 2 ＝ ${d/2}`,`${d} × 2`,`${d}`],'噗噗：分成兩個一樣大的噗！'),st('小圓的半徑是？',[`${d/2} ÷ 2`,`${d/2} × 2`,`${d}`],'噗噗：半徑是直徑的一半噗！')],ans:d/4,unit:'公分',why:`${d} ÷ 2 ＝ ${d/2}，${d/2} ÷ 2 ＝ ${d/4}`};}),
+  mk('l','兩個一樣大的魔法陣碰在一起。從一個圓心走到另一個圓心，要經過第一個圓的一條半徑，再經過第二個圓的一條半徑。',()=>{const r=R(3,9);return {t:`兩個半徑 ${r} 公分的魔法陣碰在一起。從一個圓心到另一個圓心，是幾公分？`,pic:touchPic(r),
+   steps:[st('從圓心到圓心，經過了幾條半徑？',['2 條','1 條','3 條'],'露米娜老師：左邊圓的半徑，接著右邊圓的半徑。'),st('怎麼算？',[`${r} × 2`,`${r} ÷ 2`,`${r} ＋ 2`],'露米娜老師：2 條一樣長的半徑。')],ans:r*2,unit:'公分',why:`${r} × 2 ＝ ${r*2}`};}),
+  mk('p','最後的任務噗！演唱會的魔法手鍊，是一顆一顆圓珠子排成一直線。每顆珠子的直徑一樣，總長度 ＝ 直徑 × 顆數噗！給的是半徑的話要先 × 2 噗！',()=>{const r=pick([1,2,3]),n=pick([5,6,8,10]);return {t:`魔法手鍊有 ${n} 顆一樣大的圓珠子排成一直線，每顆珠子的半徑是 ${r} 公分。手鍊有多長？`,pic:rowPic(Math.min(n,6),r,false),
+   steps:[st('一顆珠子的直徑是？',[`${r*2} 公分`,`${r} 公分`,`${r*3} 公分`],'噗噗：半徑 × 2 噗！'),st('手鍊的長度怎麼算？',[`${r*2} × ${n}`,`${r} × ${n}`,`${r*2} ＋ ${n}`],'噗噗：有幾顆珠子，就是幾個直徑噗！')],ans:r*2*n,unit:'公分',why:`${r} × 2 ＝ ${r*2}，${r*2} × ${n} ＝ ${r*2*n}`};})],
+ between:[[{bg:'stage',c:[['h','happy','fist',30],['p','happy','',74]],b:[['h','舞台的大小算好了！'],['p','接下來要做徽章噗！']]}],
+  [{bg:'magic',c:[['l','calm','',50]],b:[['l','舞台中央的大魔法陣，裡面要放兩個小魔法陣。']]}],
+  [{bg:'night',c:[['r','smile','',62],['h','happy','',24]],b:[['r','我們的魔法陣靠在一起吧。'],['h','好啊！']]}],
+  [{bg:'city',c:[['p','happy','',50]],b:[['p','最後要做送給大家的魔法手鍊噗！']]}]],
+ end:[{bg:'stage',fx:'sparkle',c:[['h','laugh','fist',30],['r','happy','',72]],b:[['h','演唱會開始了！'],['r','我們是最強的魔導偶像！']]},
+  {bg:'stage',c:[['l','smile','staff',50]],b:[['l','見習課程結束。妳已經是真正的練習生了。']]},
+  {bg:'room',cap:'見習篇　完',c:[['h','happy','',50]],b:[['h','回到練習室了⋯⋯明天上數學課，我要舉手回答！']]}]};
+const EPISODES=[{n:1,t:'魔法陣的祕密',s:'認識圓・圓心・圓周・半徑・直徑',u:'9-1、9-2'},{n:2,t:'半徑和直徑',s:'半徑都一樣長・直徑＝半徑×2',u:'9-2'},{n:3,t:'魔法圓規',s:'用圓規畫圓・比較長短',u:'9-3、9-4'},{n:4,t:'圓圓大作戰',s:'圓的綜合應用',u:'練習九'}];
+const ALL_EP={1:EP1,2:EP2,3:EP3,4:EP4};
+
+/* ===== 存檔 ===== */
+const KEY='mathstar3-save';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+S=Object.assign({wel:false,done:{},stars:{},cards:{},ok:0,tot:0,xp:0,look:{hair:'lav',outfit:'trainee',circle:'basic'}},S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const app=()=>$('#app');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* 音效（無語音） */
+let AC;function tone(fs,d=.12,type='triangle',v=.08){try{if(navigator.audioSession)navigator.audioSession.type='playback';AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t0+i*d);g.gain.exponentialRampToValueAtTime(.001,t0+i*d+d*1.6);o.connect(g).connect(AC.destination);o.start(t0+i*d);o.stop(t0+i*d+d*1.7)})}catch(e){}}
+const SND={ok:()=>tone([660,880,1175]),no:()=>tone([300,220],.14,'sine'),tap:()=>tone([520],.06,'sine',.05),win:()=>tone([523,659,784,1046,1318],.11)};
+
+/* ===== 等級與獎勵 ===== */
+const LVS=[{xp:0,t:'見習練習生',u:[]},{xp:80,t:'練習生',u:[['outfit','stage'],['circle','flower']]},{xp:200,t:'舞台新人',u:[['hair','pink'],['circle','moon']]},
+ {xp:350,t:'新星偶像',u:[['outfit','sakura'],['circle','snow']]},{xp:520,t:'人氣偶像',u:[['outfit','sailor'],['hair','mint'],['hair','sky']]},
+ {xp:720,t:'魔導偶像',u:[['outfit','mage'],['circle','heart']]},{xp:950,t:'王牌偶像',u:[['outfit','meteor'],['hair','gold'],['circle','sun']]},
+ {xp:1200,t:'偶像魔導師',u:[['outfit','queen'],['hair','silver'],['circle','galaxy']]},{xp:1500,t:'傳說偶像魔導師',u:[['outfit','rainbow'],['circle','rainbow']]}];
+const lvOf=x=>{let l=0;LVS.forEach((L,i)=>{if(x>=L.xp)l=i});return l;};
+const DEF_ITEMS={outfit:['trainee'],hair:['lav'],circle:['basic']};
+function unlockLv(kind,id){if(DEF_ITEMS[kind].includes(id))return 0;const i=LVS.findIndex(L=>L.u.some(([k,x])=>k===kind&&x===id));return i;}
+const owned=(kind,id)=>lvOf(S.xp)>=unlockLv(kind,id);
+const ITEMN={outfit:k=>OUTFITS[k].n,hair:k=>HAIRS[k].n+'頭髮',circle:k=>CIRCLES[k].n};
+function lvBar(){const l=lvOf(S.xp),cur=LVS[l],nx=LVS[l+1];const pct=nx?Math.round((S.xp-cur.xp)/(nx.xp-cur.xp)*100):100;
+ return `<div class="lvbar"><b>Lv.${l+1}</b><span>${cur.t}</span><div class="xpb"><i style="width:${pct}%"></i></div><small>${nx?`${S.xp} / ${nx.xp}`:'最高等級'}</small></div>`;}
+function gainXP(n){const before=lvOf(S.xp);S.xp+=n;save();toast(`+${n} 經驗值`);const after=lvOf(S.xp);if(after>before)setTimeout(()=>lvUp(after),700);}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function lvUp(l){SND.win();const L=LVS[l];const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="lvbox"><div class="lvh">等級提升！</div><div class="lvbig">Lv.${l+1}</div><h2>${L.t}</h2>
+ <div class="lvav"><svg class="lvc" viewBox="-60 -60 120 120">${circleArt(S.look.circle)}</svg><div class="lvh2">${hoshika('laugh','fist')}</div></div>
+ <p>解鎖了新的造型：</p><div class="newi">${L.u.map(([k,id])=>`<span>${ITEMN[k](id)}</span>`).join('')}</div>
+ <div class="nav"><button class="go w" onclick="this.closest('.ov').remove()">繼續</button><button class="go" onclick="this.closest('.ov').remove();wardrobe(true)">去更衣室</button></div></div>`;document.body.appendChild(ov);}
+/* ===== 更衣室 ===== */
+let WT='outfit',WBACK=null;
+function wardrobe(fromLv){if(fromLv&&!WBACK)WBACK=document.getElementById('app').innerHTML;else if(!fromLv)WBACK=null;drawWard();}
+function drawWard(){const L=S.look,lists={outfit:Object.keys(OUTFITS),hair:Object.keys(HAIRS),circle:Object.keys(CIRCLES)};
+ app().innerHTML=`<div class="top"><button class="go w sm" onclick="wardClose()">◀ ${WBACK?'回到冒險':'回去'}</button><b>更衣室</b><span></span></div>
+ ${lvBar()}
+ <div class="stagev"><svg class="spinc" viewBox="-60 -60 120 120">${circleArt(L.circle)}</svg><div class="sv2">${hoshika('happy')}</div></div>
+ <div class="wtabs">${[['outfit','服裝'],['hair','髮色'],['circle','魔法陣']].map(([k,n])=>`<button class="${WT===k?'on':''}" onclick="WT='${k}';drawWard()">${n}</button>`).join('')}</div>
+ <div class="witems">${lists[WT].map(id=>{const ok=owned(WT,id),on=L[WT]===id;const pic=WT==='circle'?`<svg viewBox="-62 -62 124 124">${circleArt(id)}</svg>`:WT==='hair'?`<i class="hsw" style="background:linear-gradient(${HAIRS[id].c},${HAIRS[id].d})"></i>`:`<i class="osw" style="background:${OUTFITS[id].rainbow?'linear-gradient(90deg,#ff9fb8,#ffe08a,#a8ecd0,#b9a2ff)':OUTFITS[id].jk}"><em style="background:${OUTFITS[id].rb}"></em></i>`;
+  return `<button class="wi ${on?'on':''} ${ok?'':'lk'}" ${ok?`onclick="S.look.${WT}='${id}';save();SND.tap();drawWard()"`:''}>${pic}<b>${ITEMN[WT](id).replace('頭髮','')}</b><small>${ok?(on?'穿著中':'點我換上'):`Lv.${unlockLv(WT,id)+1} 解鎖`}</small></button>`;}).join('')}</div>`;}
+function wardClose(){if(WBACK){app().innerHTML=WBACK;WBACK=null;scrollTo(0,0);}else home();}
+/* ===== 開門頁 ===== */
+function welcome(){app().innerHTML=`<div class="wel">
+ <div class="logo"><small>魔法數學漫畫</small><h1>星光魔導偶像團</h1><p>見習篇・南一三上「圓」</p></div>
+ <div class="cast"><div class="c1">${lumina('smile','staff')}</div><div class="c2">${hoshika('happy','fist')}</div><div class="c3">${pupu('happy')}</div></div>
+ <div class="wcard"><p>小學三年級的<b>星夏</b>，被鏡子吸進了魔法王國。</p><p>在這裡，<b>數學就是魔法</b>：認識圓心、半徑和直徑，學會用魔法圓規，才能畫出閃閃發亮的魔法陣舞台！</p><p>跟著漫畫冒險，學會每一章的<b>咒語</b>，你也能成為偶像魔導師！</p></div>
+ <button class="go big" onclick="S.wel=true;save();home()">開始冒險</button></div>`;}
+/* ===== 章節選單 ===== */
+function home(){if(!S.wel)return welcome();
+ app().innerHTML=`<div class="top"><b>魔導偶像團・見習篇</b><span class="st">★ ${Object.values(S.stars).reduce((a,b)=>a+b,0)}</span></div>
+ <div class="hero"><div class="hh"><svg class="spinc" viewBox="-60 -60 120 120">${circleArt(S.look.circle)}</svg><div class="hh2">${hoshika('happy')}</div></div><div style="flex:1">${lvBar()}<button class="go sm wardb" onclick="wardrobe()">更衣室</button><p>建議照順序玩；學校教到哪裡，也可以直接點那一話。</p></div></div>
+ <div class="eps">${EPISODES.map(E=>{const op=!!ALL_EP[E.n],dn=S.done[E.n];return `<button class="ep ${op?'':'lock'} ${dn?'dn':''}" ${op?`onclick="startEp(${E.n})"`:''}><span class="no">第${E.n}話</span><b>${E.t}</b><small>${E.u}・${E.s}</small>${dn?`<i>${'★'.repeat(S.stars[E.n]||0)}</i>`:op?(E.n===1||S.done[E.n-1]?'<i class="new">下一話</i>':''):'<i class="soon">製作中</i>'}</button>`}).join('')}</div>
+ <div class="row2"><button class="go w" onclick="cardBook()">咒語手冊</button><button class="go w" onclick="parent_()">給家長</button></div>`;}
+/* ===== 一話的流程 ===== */
+let EP,STEP,SEQ;
+function startEp(n){EP=ALL_EP[n];const NM=EP.missions.length;
+ SEQ=[['comic',EP.open],['lab'],['comic',EP.mid],['card']];EP.missions.forEach((m,i)=>{SEQ.push(['mission',i,i]);if(EP.between[i])SEQ.push(['comic',EP.between[i]])});SEQ.push(['comic',EP.end],['finish']);STEP=0;EP.score={first:0,n:0};runStep();}
+function runStep(){scrollTo(0,0);const s=SEQ[STEP];if(!s)return home();
+ const prog=`<div class="prog"><i style="width:${STEP/(SEQ.length-1)*100}%"></i></div>`;
+ if(s[0]==='comic')comic(s[1],0,prog);else if(s[0]==='lab'){if(EP.lab.opts)glab(prog);else lab(prog);}else if(s[0]==='card')card(prog);else if(s[0]==='mission')mission(s[1],prog,s[2]);else finish();}
+function next(){STEP++;runStep();}
+/* ===== 漫畫 ===== */
+function panelHTML(P){
+ const ch=(P.c||[]).map(([w,e,p,x,f])=>`<div class="ch ch-${w}" style="left:${x}%;${f?'transform:translateX(-50%) scaleX(-1)':''}">${CH[w](e,p)}</div>`).join('');
+ const fx=P.fx==='flash'?'<div class="fxflash"></div>':P.fx==='sparkle'?'<div class="fxsp">'+'<i></i>'.repeat(8)+'</div>':P.fx==='circle'?`<svg class="fxmc" viewBox="-60 -60 120 120">${magicCircle(52,'#fff')}</svg>`:'';
+ const bub=(P.b||[]).map(([w,t],i)=>`<div class="bub b${i} ${w==='r'?'dark':''}"><em>${CHN[w]}</em>${esc(t)}</div>`).join('');
+ return `<div class="panel" style="background:${BG[P.bg]}">${fx}${ch}<div class="bubs">${bub}</div>${P.cap?`<div class="cap">${esc(P.cap)}</div>`:''}</div>`;}
+function comic(panels,i,prog){const per=2;const pg=panels.slice(i,i+per);const last=i+per>=panels.length;
+ app().innerHTML=`${prog}<div class="comic">${pg.map(panelHTML).join('')}</div><div class="nav"><button class="go" onclick="${last?'next()':`comicGo(${i+per})`}">${last?'繼續 ▶':'下一頁 ▶'}</button></div>`;
+ window._cp=[panels,prog];}
+function comicGo(i){scrollTo(0,0);comic(window._cp[0],i,window._cp[1]);}
+/* ===== 實驗室：滾魔法陣 ===== */
+let LAB;
+function lab(prog){LAB={done:{},prog};drawLab();}
+function labRows(){const sc=28,ds=EP.lab.ds;let g='';ds.forEach((d,i)=>{if(!LAB.done[d])return;const y=96+i*46,c=d*3.14*sc;
+  g+=`<text x="10" y="${y-6}" font-size="11" font-weight="900" fill="#ff5c8a">直徑 ${d} 公尺的魔法陣，一圈 ${(d*3.14).toFixed(2)} 公尺</text><rect x="10" y="${y}" width="${c}" height="9" rx="3" fill="#ff5c8a"/>`;
+  for(let k=0;k<3;k++)g+=`<rect x="${10+k*d*sc}" y="${y+12}" width="${d*sc-2}" height="9" rx="3" fill="${k%2?'#a78bfa':'#7c5cff'}"/><text x="${10+k*d*sc+d*sc/2}" y="${y+20}" font-size="8" text-anchor="middle" fill="#fff" font-weight="900">直徑</text>`;
+  g+=`<rect x="${10+3*d*sc}" y="${y+12}" width="${.14*d*sc}" height="9" rx="2" fill="#ffd84d"/>`;});return g;}
+function drawLab(){const L=EP.lab,ds=L.ds,scale=28;const all=ds.every(d=>LAB.done[d]);
+ app().innerHTML=`${LAB.prog}<div class="card2"><h2>${L.title}</h2><p>${L.intro}</p>
+ <div class="pick">${ds.map(d=>`<button class="mcb ${LAB.done[d]?'dn':''}" onclick="roll(${d})"><svg viewBox="-60 -60 120 120">${magicCircle(d*13,'#7c5cff')}</svg><b>直徑 ${d} 公尺</b>${LAB.done[d]?'<small>已經滾過</small>':'<small>點我滾一圈</small>'}</button>`).join('')}</div>
+ <div class="track"><svg id="trk" viewBox="0 0 400 ${Object.keys(LAB.done).length?96+ds.length*46:84}"><path d="M10 64H392" stroke="${INK}" stroke-width="2.4"/>${[...Array(15)].map((_,i)=>`<path d="M${10+i*scale} 64v7" stroke="${INK}" stroke-width="1.6"/><text x="${10+i*scale}" y="81" font-size="10" text-anchor="middle" fill="${INK}" font-weight="700">${i}</text>`).join('')}<g id="rl"></g>${labRows()}</svg></div>
+ ${Object.keys(LAB.done).length?'<p class="small">粉紅色是滾一圈的長度，紫色是一段一段的直徑。看看一圈可以放幾個直徑？</p>':''}
+ <table class="tb"><tr><th>直徑</th><th>滾一圈的長度</th><th>一圈 ÷ 直徑</th></tr>${ds.map(d=>`<tr><td>${d} 公尺</td><td>${LAB.done[d]?(d*3.14).toFixed(2)+' 公尺':'?'}</td><td>${LAB.done[d]?'約 3.14':'?'}</td></tr>`).join('')}</table>
+ ${all?`<div class="ask"><b>噗噗問：</b>不管魔法陣大或小，滾一圈的長度大約是直徑的幾倍？<div class="opts">${['大約 2 倍','3 倍多一點','剛好 5 倍'].map((o,i)=>`<button class="opt" onclick="labAns(this,${i===1})">${o}</button>`).join('')}</div><div id="labfb"></div></div>`:''}</div>`;}
+function roll(d){if(LAB.busy||LAB.done[d])return;LAB.busy=1;SND.tap();const scale=28,r=Math.min(d*scale/2,52),len=d*3.14*scale,g=$('#rl');const t0=performance.now(),T=1800;
+ const step=t=>{const k=Math.min(1,(t-t0)/T),x=10+len*k,ang=k*360;g.innerHTML=`<path d="M10 64H${x}" stroke="#ff5c8a" stroke-width="5"/><g transform="translate(${x} ${64-r}) rotate(${ang})"><circle r="${r}" fill="#efe9ff" stroke="#7c5cff" stroke-width="2.4"/><path d="M0 0V${r}" stroke="#ff5c8a" stroke-width="3"/><circle r="3" fill="#7c5cff"/></g>`;
+  if(k<1)requestAnimationFrame(step);else{LAB.done[d]=1;LAB.busy=0;tone([660,880]);setTimeout(drawLab,400)}};requestAnimationFrame(step);}
+function labAns(b,ok){if(ok){SND.ok();gainXP(20);b.classList.add('ok');document.querySelectorAll('.ask .opt').forEach(x=>x.disabled=true);$('#labfb').innerHTML=`<p class="good">答對了！每個圓繞一圈，都是直徑的 3.14 倍左右。</p><button class="go" onclick="next()">繼續 ▶</button>`}else{SND.no();b.classList.add('no');b.disabled=true}}
+/* 通用實驗室（第2話以後） */
+let GL;
+function glab(prog){GL={prog,seen:{},cur:null};drawGL();}
+function drawGL(){const L=EP.lab,all=L.opts.every(o=>GL.seen[o.k]);
+ app().innerHTML=`${GL.prog}<div class="card2"><h2>${L.title}</h2><p>${L.intro}</p>
+ <div class="gopts">${L.opts.map(o=>`<button class="gob ${GL.cur==o.k?'on':''} ${GL.seen[o.k]?'dn':''}" onclick="glPick('${o.k}')">${o.l}</button>`).join('')}</div>
+ <div class="gview">${GL.cur!==null?`<div class="gpic">${L.draw(isNaN(GL.cur)?GL.cur:+GL.cur)}</div><p class="gnote">${L.note(isNaN(GL.cur)?GL.cur:+GL.cur)}</p>`:'<p class="center2">點上面的按鈕試試看！</p>'}</div>
+ ${all?`<div class="ask"><b>噗噗問：</b>${L.ask.q}<div class="opts">${shuffleIdx(L.ask.o.length,EP.id).map(i=>`<button class="opt" onclick="glAns(this,${i===L.ask.a})">${L.ask.o[i]}</button>`).join('')}</div><div id="labfb"></div></div>`:`<p class="small">每一個都點點看（${Object.keys(GL.seen).length} / ${L.opts.length}）</p>`}</div>`;}
+function glPick(k){SND.tap();GL.cur=k;GL.seen[k]=1;drawGL();}
+function glAns(b,ok){if(ok){SND.ok();gainXP(20);b.classList.add('ok');document.querySelectorAll('.ask .opt').forEach(x=>x.disabled=true);$('#labfb').innerHTML=`<p class="good">${EP.lab.ask.good}</p><button class="go" onclick="next()">繼續 ▶</button>`}else{SND.no();b.classList.add('no');b.disabled=true}}
+/* ===== 咒語卡 ===== */
+function card(prog){S.cards[EP.id]=1;save();app().innerHTML=`${prog}<div class="spell"><div class="sp-h">✦ 新咒語 ✦</div><h2>${EP.card.title}</h2><ol>${EP.card.lines.map(l=>`<li>${l}</li>`).join('')}</ol><div class="sp-f">${pupu('happy')}<p>做任務的時候，照著咒語的順序想，就不會亂猜了噗！</p></div></div><div class="nav"><button class="go" onclick="next()">開始任務 ▶</button></div>`;}
+/* ===== 任務（鷹架：前兩題逐步、後面只給提示，答對再做孿生題） ===== */
+let M;
+function mission(i,prog,no){const Md=EP.missions[i];M={done:false,i,no,prog,phase:'main',q:Md.gen(),k:0,first:true,hintUsed:false,scaff:no<2};drawM();}
+function drawM(){const Md=EP.missions[M.i],q=M.q,twin=M.phase==='twin';
+ const stepsHTML=(!twin&&M.scaff)?q.steps.map((s,j)=>j<M.k?`<div class="stp dn"><b>${j+1}. ${s.q}</b><span>${s.o[s.a]}</span></div>`:j===M.k?`<div class="stp on"><b>${j+1}. ${s.q}</b><div class="opts">${shuffleIdx(s.o.length,M.i*7+j).map(o=>`<button class="opt" onclick="stepAns(this,${o===s.a})">${s.o[o]}</button>`).join('')}</div><div class="sh" id="sh"></div></div>`:'').join(''):'';
+ const ready=twin||!M.scaff||M.k>=q.steps.length;
+ app().innerHTML=`${M.prog}<div class="mhead"><div class="mav">${CH[twin?'p':Md.who](twin?'smile':'smile')}</div><div class="mb">${twin?'剛剛有點卡住，再練一題數字不一樣的，這次靠自己噗！':`<em>${CHN[Md.who]}</em>${esc(Md.teach)}`}</div></div>
+ <div class="card2 mq"><div class="mt">任務 ${M.no+1} / ${EP.missions.length}${twin?'・再練一題':''}</div><p class="qq">${esc(q.t)}</p><div class="qpic">${q.pic}</div>
+ ${stepsHTML}
+ ${ready?`<div class="ansbox">${q.choice?`<div class="opts cfin">${shuffleIdx(q.choice.length,M.i*3+(M.phase==='twin'?5:1)).map(o=>`<button class="opt" onclick="choiceAns(this,${o})">${q.choice[o]}</button>`).join('')}</div>`:`<div class="ain"><span id="aval">${M.inp||''}</span><em>${q.unit}</em></div>${keypad()}`}<div class="arow">${(!M.scaff||twin)&&!M.hintOpen?`<button class="go w sm" onclick="hint()">需要提示</button>`:''}${q.choice?'':'<button class="go" onclick="submitA()">確定</button>'}</div><div id="hintbox">${M.hintOpen?hintHTML():''}</div><div id="afb"></div></div>`:''}</div>`;}
+function shuffleIdx(n,seed){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a;}
+function stepAns(b,ok){if(ok){SND.tap();M.k++;drawM()}else{SND.no();b.classList.add('no');b.disabled=true;M.first=false;const s=M.q.steps[M.k];$('#sh').innerHTML=`<p class="hint">${s.h.replace(/^(.+?)：/,'<b>$1：</b>')}</p>`}}
+function keypad(){return `<div class="kp">${['7','8','9','4','5','6','1','2','3','.','0','⌫'].map(k=>`<button onclick="kp('${k}')">${k}</button>`).join('')}</div>`;}
+function kp(k){SND.tap();M.inp=M.inp||'';if(k==='⌫')M.inp=M.inp.slice(0,-1);else if(M.inp.length<9&&!(k==='.'&&M.inp.includes('.')))M.inp+=k;$('#aval').textContent=M.inp;}
+function hintHTML(){return `<div class="hint">${M.q.steps.map((s,j)=>`<div class="hs">${j+1}. ${s.q} → <b>${s.o[s.a]}</b><br><small>${s.h}</small></div>`).join('')}</div>`;}
+function hint(){M.hintOpen=true;M.hintUsed=true;SND.tap();drawM();}
+function choiceAns(b,i){if(M.done)return;const ok=i===M.q.ca;if(!ok){b.classList.add('no');b.disabled=true}else b.classList.add('ok');judge(ok);}
+function submitA(){const v=parseFloat(M.inp);if(isNaN(v))return;judge(Math.abs(v-M.q.ans)<0.006);}
+function judge(ok){const q=M.q;S.tot++;const ua=q.choice?'':' '+q.unit;
+ if(ok){M.done=true;S.ok++;save();SND.ok();
+  if(M.phase==='main'){const clean=M.first&&!M.hintUsed;if(clean)EP.score.first++;EP.score.n++;gainXP(clean?30:15);
+   $('#afb').innerHTML=clean?`<p class="good">一次就答對！${q.why}${ua}</p><button class="go" onclick="next()">繼續 ▶</button>`:`<p class="good">答對了！${q.why}${ua}</p><button class="go" onclick="toTwin()">再練一題 ▶</button>`;}
+  else{gainXP(10);}if(M.phase!=='main')$('#afb').innerHTML=`<p class="good">完全自己解開了！${q.why}${ua}</p><button class="go" onclick="next()">繼續 ▶</button>`;
+  document.querySelectorAll('.kp button,.arow button,.cfin .opt').forEach(x=>x.disabled=true);}
+ else{save();SND.no();M.first=false;M.wrong=(M.wrong||0)+1;
+  $('#afb').innerHTML=M.wrong>=2?`<p class="bad">再對照一次咒語：${q.why}${q.choice?'':`，答案是 ${q.ans} ${q.unit}。把它輸入看看`}！</p>`:`<p class="bad">還差一點！${!M.hintOpen?'可以按「需要提示」，或':''}再想一想：${q.check||'給的是半徑還是直徑？'}</p>`;}
+}
+function toTwin(){M.done=false;M.phase='twin';M.q=EP.missions[M.i].gen();M.inp='';M.hintOpen=false;M.wrong=0;M.first=true;drawM();scrollTo(0,0);}
+/* ===== 完成 ===== */
+function finish(){const sc=EP.score;const firstClear=!S.done[EP.id];const NM=EP.missions.length;const st=sc.first>=NM-1?3:sc.first>=Math.ceil(NM/2)?2:1;const prevSt=S.stars[EP.id]||0;S.done[EP.id]=1;S.stars[EP.id]=Math.max(prevSt,st);save();SND.win();const bonus=firstClear?100+st*30:40+Math.max(0,st-prevSt)*30;setTimeout(()=>gainXP(bonus),600);
+ app().innerHTML=`<div class="fin"><h2>第 ${EP.id} 話　過關！</h2><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div><div class="fc"><svg class="spinc" viewBox="-60 -60 120 120">${circleArt(S.look.circle)}</svg><div class="hh2">${hoshika('laugh','fist')}</div></div><p class="xpg">過關獎勵：${firstClear?100+st*30:'40'} 經驗值</p>
+ <p>不用提示、一次就答對的任務：${sc.first} / ${EP.missions.length}</p><p class="small">${st===3?'太厲害了，已經是魔導師的程度了！':st===2?'很棒！再玩一次，試著不看提示答對。':'學會咒語了！再挑戰一次，星星會更多。'}<br>再玩一次，題目的數字會換過喔！</p>
+ <div class="nav"><button class="go w" onclick="startEp(${EP.id})">再玩一次</button>${ALL_EP[EP.id+1]?`<button class="go" onclick="startEp(${EP.id+1})">下一話 ▶</button>`:''}<button class="go w" onclick="home()">回章節</button></div></div>`;}
+/* ===== 咒語手冊、家長 ===== */
+function cardBook(){const got=Object.keys(ALL_EP).filter(n=>S.cards[n]);app().innerHTML=`<div class="top"><button class="go w sm" onclick="home()">◀ 回去</button><b>咒語手冊 ${got.length}/${Object.keys(ALL_EP).length}</b><span></span></div>${got.length?got.map(n=>`<div class="spell sm"><h2>${ALL_EP[n].card.title}</h2><ol>${ALL_EP[n].card.lines.map(l=>`<li>${l}</li>`).join('')}</ol></div>`).join(''):'<p class="center">看完第一話的漫畫，就會得到第一張咒語卡！</p>'}`;}
+function parent_(){app().innerHTML=`<div class="top"><button class="go w sm" onclick="home()">◀ 回去</button><b>給家長</b><span></span></div><div class="card2 pt">
+ <p><b>設計想法</b>：孩子會猜題，通常是不知道「第一步」要做什麼。每一話先用漫畫和動手實驗理解概念，再把解題第一步變成「咒語」。</p>
+ <p><b>每一話 5 個任務、5 種題型</b>，任務之間穿插漫畫劇情。每題開始前，角色會先用白話說明這題的重點；前兩題一步一步問（給的是半徑還是直徑？要用乘還是除？），後面的任務需要時才看提示。如果用了提示或答錯，答對後會再練一題換過數字的同類題；一次就答對就直接往下走。</p>
+ <p><b>獎勵機制</b>：答對題目、完成實驗室、過關都會得到經驗值。等級從「見習練習生」一路升到「傳說偶像魔導師」（共 9 級），每升一級會解鎖新的服裝、髮色或魔法陣，可以到「更衣室」換上，換好的造型也會出現在漫畫裡。一次就答對的經驗值比較多；四話全部三星大約到 Lv.8，最後一級需要再挑戰幾話拿滿星星。</p>
+ <p><b>陪孩子玩的時候</b>：可以請孩子先說出「我打算怎麼算」，再按答案。答錯時問「你剛剛是怎麼想的？」比直接說答案更有效。</p>
+ <p>累計答題：${S.tot} 題，答對 ${S.ok} 題。</p>
+ <p class="small">共四話，對應南一三上第 9 單元「圓」：辨認圓形、圓心與圓周、半徑與直徑、用圓規畫圓和比較長短，最後是綜合應用。</p>
+ <h3>備份進度</h3><p class="small">換手機、換平板，或清除瀏覽器資料之前，先把備份碼複製起來存好（例如貼到記事本或傳給自己）。等級、造型、星星都會一起保存。</p>
+ <textarea id="bk" readonly rows="3">${bkCode()}</textarea>
+ <div class="nav"><button class="go sm" onclick="copyBk()">一鍵複製備份碼</button></div><p id="bkmsg" class="good"></p>
+ <h3>還原進度</h3><textarea id="rs" rows="3" placeholder="把 STAR3- 開頭的備份碼貼在這裡"></textarea>
+ <div class="nav"><button class="go w sm" onclick="restoreBk()">還原</button></div><p id="rsmsg"></p>
+ <h3>重新開始</h3><button class="go w sm" onclick="if(confirm('確定要清除進度嗎？等級和造型都會不見。')){localStorage.removeItem(KEY);location.reload()}">清除進度</button></div>`;}
+function bkCode(){return 'STAR3-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
+function copyBk(){const t=$('#bk');const done=()=>{$('#bkmsg').textContent='已經複製好了！記得貼到安全的地方存起來。'};try{navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done()})}catch(e){t.select();document.execCommand('copy');done()}}
+function restoreBk(){const v=$('#rs').value.trim();const m=$('#rsmsg');try{if(!v.startsWith('STAR3-'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))));if(typeof o!=='object'||!o)throw 0;S=Object.assign({wel:true,done:{},stars:{},cards:{},ok:0,tot:0,xp:0,look:{hair:'lav',outfit:'trainee',circle:'basic'}},o);save();m.className='good';m.textContent='還原成功！等級 Lv.'+(lvOf(S.xp)+1)+'，已完成 '+Object.keys(S.done).length+' 話。';}catch(e){m.className='bad';m.textContent='備份碼不正確，請確認有完整貼上（STAR3- 開頭）。'}}
+home();
+
+</script></body></html>
