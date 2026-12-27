@@ -142,12 +142,84 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .rwd{background:linear-gradient(#fff7d6,#ffe3f0);border:3px solid #2b2140;border-radius:18px;padding:10px;margin:10px 0}.rwh{font-weight:900;color:#e8577b;font-size:18px}
 .rwi{display:flex;justify-content:center;gap:12px;margin:8px 0}.rwi>div{width:96px;display:flex;flex-direction:column;align-items:center;gap:4px}.rwi svg{width:72px;height:72px}.rwi b{font-size:13px}
 .askb p{font-size:18px;font-weight:800;line-height:1.6}
+.wtabs{gap:4px}.wtabs button{font-size:14px;padding:8px 1px}
+.wtip{font-size:13px;color:#fff;margin:6px 2px}
+.asw{width:64px;height:52px;display:block;margin:0 auto;background:#fff6dc;border-radius:12px;border:2px solid #2b2140}
+.wi .aslot{font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#7c3aed;border-radius:8px;padding:0 6px}
+.spw{width:64px;height:64px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff6dc;border:2px solid #2b2140;position:relative}
+.spw svg{position:absolute;width:130%;left:-15%;top:-4%}
+.rwi .spw,.rwi .asw{width:56px;height:56px}
+
+.exrow{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:4px 0 2px}.exrow button{border:2px solid #2b2140;border-radius:12px;background:#fff;font-weight:800;font-size:13px;padding:4px 8px;font-family:inherit;color:#2b2140}.exrow button.on{background:#ffe36e}
+.exrow{gap:4px}.exrow button{font-size:12px;padding:4px 6px}
 </style></head><body><div id="app"></div><script>
+/* ===== 髮型：月希、星綺共用 =====
+   畫法：同一束頭髮的各個部分先一起描外框，再一起上色，
+   這樣瀏海、鬢角、側髮會合成一整片，不會有拼貼的接縫線。 */
+const STYLES={lowtwin:{n:'低雙馬尾'},bob:{n:'蘑菇頭'},long:{n:'長直髮'},pony:{n:'高馬尾'},hightwin:{n:'高雙馬尾'},buns:{n:'雙丸子頭'},braid:{n:'側邊麻花辮'},wavy:{n:'大波浪'}};
+const HMIR='translate(200 0) scale(-1 1)';
+/* items: [路徑, 顏色, 位移, 是否左右各一] */
+function hairMass(items){
+ const all=[];items.forEach(([d,f,t,m])=>{all.push([d,f,t||'']);if(m)all.push([d,f,(t?t+' ':'')+HMIR]);});
+ const tf=t=>t?` transform="${t}"`:'';
+ return all.map(([d,f,t])=>`<path d="${d}"${tf(t)} fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`).join('')
+  +all.map(([d,f,t])=>`<path d="${d}"${tf(t)} fill="${f}"/>`).join('');}
+const LOBE={
+ short:'M37 100 C32 122 35 142 46 156 C52 144 56 122 58 98Z',
+ bob:'M37 100 C29 136 31 172 46 187 C55 194 66 187 62 177 C57 164 58 130 58 98Z',
+ long:'M37 100 C30 150 32 210 40 258 C48 248 54 236 58 222 C58 180 58 130 58 98Z',
+ wavy:'M37 100 C25 140 45 168 32 196 C24 222 44 236 38 258 C54 246 56 230 61 214 C53 194 64 168 58 98Z'};
+function hairLayers(style,H,cfg){
+ const side0=style==='sidetail';if(side0)style='long';
+ const dy=cfg.dy||0,T=dy?`translate(0 ${dy})`:'',tie=cfg.tie;
+ const g=s=>s?(T?`<g transform="${T}">${s}</g>`:s):'';
+ const mir=s=>s+`<g transform="${HMIR}">${s}</g>`;
+ const loose=['bob','long','wavy'].includes(style);
+ /* 前面：瀏海＋兩側鬢角，合成一片 */
+ const lobe=LOBE[loose?style:'short'];
+ const front=(cfg.whole?hairMass([[cfg.whole(style),H.c]]):hairMass([[cfg.bangs,H.c,'',false],[lobe,H.c,T,true]]))+cfg.bangsExtra
+  +g(mir(loose?`<path d="M46 ${style==='bob'?150:160} q-3 ${style==='bob'?20:50} 4 ${style==='bob'?28:70}" fill="none" stroke="${H.d}" stroke-width="2.2"/>`:''));
+ /* 後面（身體後方）：放下來的長髮 */
+ let back='';
+ const open=d=>`<path d="${d} Z" fill="${H.d}"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+ if(style==='long')back=open('M36 262 C30 220 28 160 44 110 L156 110 C172 160 170 220 164 262');
+ if(style==='wavy')back=open('M34 262 C40 246 20 236 26 210 C34 180 24 150 44 110 L156 110 C176 150 166 180 174 210 C180 236 160 246 166 262');
+ /* 側面（臉的後方）：馬尾、丸子、辮子、後腦的頭髮 */
+ let side='';
+ const tieC=(x,y)=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${tie}" stroke="${INK}" stroke-width="2.2"/><circle cx="${x-2}" cy="${y-3}" r="2.2" fill="#fff"/>`;
+ if(style==='lowtwin')side=hairMass([[cfg.base,H.d],['M44 158 C30 182 28 214 36 248 C40 238 44 232 48 226 C50 238 54 246 60 252 C64 222 62 190 58 160Z',H.t,'',true]])
+  +mir(`<path d="M46 186 q-4 24 0 50 M54 184 q0 26 2 52" fill="none" stroke="${H.d}" stroke-width="2.2"/>`+tieC(51,162));
+ if(style==='hightwin')side=hairMass([['M52 82 C12 88 4 150 16 210 C22 194 28 186 34 180 C34 198 40 210 48 216 C52 170 54 122 62 92Z',H.t,'',true]])
+  +mir(`<path d="M30 120 q-8 30 -4 64 M42 116 q-4 34 0 70" fill="none" stroke="${H.d}" stroke-width="2.2"/>`+tieC(55,88));
+ if(style==='pony')side=hairMass([['M132 60 C190 50 204 120 188 200 C180 184 176 172 172 160 C170 176 166 186 158 192 C172 142 170 96 132 60Z',H.t]])
+  +`<path d="M164 96 q12 40 6 84" fill="none" stroke="${H.d}" stroke-width="2.4"/>`+tieC(140,66);
+ if(style==='buns')side=hairMass([['M56 28 a22 22 0 1 0 0.1 0Z',H.c,'',true]])
+  +mir(`<path d="M46 44 q10 -10 22 0 M44 56 q12 -8 24 2" fill="none" stroke="${H.d}" stroke-width="2.4"/>`+tieC(72,66));
+ if(style==='bob')side=hairMass([[cfg.base,H.d]]);
+ if(style==='braid')side=[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="${44+i*2.6}" cy="${140+i*15}" rx="12" ry="10" fill="${H.t}" stroke="${INK}" stroke-width="3"/><path d="M${36+i*2.6} ${138+i*15} q8 6 16 0" fill="none" stroke="${H.d}" stroke-width="2"/>`).join('')
+  +`<path d="M60 254 l4 12 4 -12" fill="${H.t}" stroke="${INK}" stroke-width="3"/>`+tieC(64,253);
+ if(side0)side+=hairMass([['M156 70 C204 70 214 140 190 188 C182 160 176 122 158 104Z',H.t]])+`<path d="M182 110 q8 30 2 62" fill="none" stroke="${H.d}" stroke-width="2.2"/>`+tieC(160,80);
+ return {back,side:g(side),front};}
+
+/* 月希：瀏海和兩側頭髮畫成同一個輪廓 */
+const TZIG='L146 98 L142 108 L134 96 L126 106 L118 94 L110 104 L100 92 L90 104 L82 94 L74 106 L66 96 L58 108 L54 98';
+function wholeHair(style,ZIG){const TZIG=ZIG;
+ if(style==='bob')return `M52 190 C36 186 30 160 32 130 C32 70 66 46 100 46 C134 46 168 70 168 130 C170 160 164 186 148 190 C142 190 140 184 144 178 C150 166 150 140 148 112 ${TZIG} L52 112 C50 140 50 166 56 178 C60 184 58 190 52 190Z`;
+ if(style==='long')return `M40 258 C30 210 30 150 34 120 C38 66 68 46 100 46 C132 46 162 66 166 120 C170 150 170 210 160 258 C154 250 150 238 146 226 C148 190 150 150 148 112 ${TZIG} L52 112 C50 150 52 190 54 226 C50 238 46 250 40 258Z`;
+ if(style==='wavy')return `M38 258 C46 240 26 230 32 206 C40 180 26 160 34 124 C38 66 68 46 100 46 C132 46 162 66 166 124 C174 160 160 180 168 206 C174 230 154 240 162 258 C150 248 146 236 146 222 C152 198 142 176 148 112 ${TZIG} L52 112 C58 176 48 198 54 222 C54 236 50 248 38 258Z`;
+ return `M44 152 C34 142 32 120 38 100 C46 62 70 46 100 46 C130 46 154 62 162 100 C168 120 166 142 156 152 C152 142 150 126 148 112 ${TZIG} L52 112 C50 126 48 142 44 152Z`;}
+const tsukiHair=s=>wholeHair(s,TZIG);
+/* 星夏：彎彎的瀏海 */
+const HZIG='L152 110 C146 98 140 92 132 86 C134 98 126 108 120 112 C120 98 112 90 104 86 C100 100 86 108 74 110 C80 100 80 92 78 88 C66 96 58 102 52 108';
+const hoshikaHair=s=>wholeHair(s,HZIG);
+
 /* ===== 原創角色（漫畫風 SVG） ===== */
 const INK='#2b2140';
 const sv=(b,vb)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 let GID=0;
 function eyes(x1,x2,y,iris,expr,s=1){
+ if(expr==='shy')return eyes(x1,x2,y,iris,'smile',s)+`<path d="M${x1-13} ${y-22}q8 -6 18 -1M${x2+13} ${y-22}q-8 -6 -18 -1" fill="none" stroke="${INK}" stroke-width="2.4"/>`+[x1-4,x2+4].map(x=>`<ellipse cx="${x}" cy="${y+19}" rx="12" ry="5.5" fill="#ff8fb0" opacity=".6"/><path d="M${x-6} ${y+21}l3 -5M${x} ${y+21}l3 -5M${x+6} ${y+21}l3 -5" stroke="#e8577b" stroke-width="1.6"/>`).join('');
+ if(expr==='wink')return eyes(x1,x1,y,iris,'smile',s)+`<path d="M${x2-11*s} ${y+2}q11 -12 22 0" fill="none" stroke="${INK}" stroke-width="3.4"/>`;
  const k='g'+(++GID);
  if(expr==='happy'||expr==='laugh')return `<path d="M${x1-11*s} ${y+2}q11 -12 22 0M${x2-11*s} ${y+2}q11 -12 22 0" fill="none" stroke="${INK}" stroke-width="3.4"/>`;
  if(expr==='calm')return [x1,x2].map(x=>`<path d="M${x-12} ${y-3}q12 -5 24 0" fill="none" stroke="${INK}" stroke-width="3.2"/><path d="M${x-11} ${y-2}q11 -2 22 0 v8q-11 7 -22 0z" fill="${iris}"/><ellipse cx="${x}" cy="${y+3}" rx="5" ry="4.4" fill="${INK}" opacity=".75"/><circle cx="${x+4}" cy="${y}" r="2.2" fill="#fff"/>`).join('');
@@ -157,6 +229,8 @@ function eyes(x1,x2,y,iris,expr,s=1){
   +(expr==='worry'?`<path d="M${x1-12} ${y-ry-2}l20 -5M${x2+12} ${y-ry-2}l-20 -5" stroke="${INK}" stroke-width="2.6"/>`:'');
 }
 function mouth(x,y,expr){
+ if(expr==='wink')expr='happy';
+ if(expr==='shy')return `<path d="M${x-6} ${y}q3 3 6 0q3 3 6 0" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
  return {smile:`<path d="M${x-6} ${y}q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.6"/>`,
   happy:`<path d="M${x-9} ${y-2}q9 14 18 0z" fill="#e8577b" stroke="${INK}" stroke-width="2.4"/>`,
   laugh:`<path d="M${x-10} ${y-3}q10 16 20 0z" fill="#e8577b" stroke="${INK}" stroke-width="2.4"/>`,
@@ -178,7 +252,7 @@ const OUTFITS={
  meteor:{n:'流星團聯名裝',jk:'#2a2338',sh:'#f4f4f8',rb:'#e6304f',deco:'star2',spark:1},
  queen:{n:'黃金女王裝',jk:'#ffd84d',sh:'#fff',rb:'#e8590c',deco:'crown',cape:'#c0392b'},
  rainbow:{n:'彩虹終極舞台裝',jk:'url(#rbw)',sh:'#fff',rb:'#ff5c8a',deco:'crown',spark:1,rainbow:1}};
-function curLook(){try{return Object.assign({hair:'lav',outfit:'trainee',circle:'basic'},(S&&S.look)||{})}catch(e){return {hair:'lav',outfit:'trainee',circle:'basic'}}}
+function curLook(){try{return Object.assign({hair:'lav',outfit:'trainee',circle:'basic',style:'sidetail'},(S&&S.look)||{})}catch(e){return {hair:'lav',outfit:'trainee',circle:'basic'}}}
 function decoSVG(d){return {
  star:`<path d="M150 62 l5 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#ffd84d" stroke="${INK}" stroke-width="2.2"/>`,
  star2:`<path d="M150 62 l5 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#e6304f" stroke="${INK}" stroke-width="2.2"/>`,
@@ -190,26 +264,26 @@ function decoSVG(d){return {
 function hoshika(expr='smile',pose=''){
  const e=expr,L=curLook(),H=HAIRS[L.hair]||HAIRS.lav,O=OUTFITS[L.outfit]||OUTFITS.trainee;
  const sleeve=O.jk;
+ const HS=hairLayers(STYLES[L.style]?L.style:'sidetail',H,{base:'M44 118 C38 150 42 172 52 176 L148 176 C158 172 162 150 156 118Z',dy:0,tie:'#ff8fb8',whole:hoshikaHair,bangsExtra:'<path d="M70 64 q20 -10 44 -4" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>'});
  const arm=pose==='point'?`<path d="M150 214 L188 168" stroke="#ffe3d6" stroke-width="13"/><circle cx="190" cy="164" r="8" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`
   :pose==='fist'?`<path d="M148 222 L172 186" stroke="${sleeve}" stroke-width="16"/><circle cx="175" cy="180" r="10" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`:'';
  const defs=O.rainbow?`<defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#ff9fb8"/><stop offset=".33" stop-color="#ffe08a"/><stop offset=".66" stop-color="#a8ecd0"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>`:'';
- return sv(`${defs}
- ${O.cape?`<path d="M30 206 C20 236 22 256 26 262 L174 262 C178 256 180 236 170 206 C150 196 50 196 30 206Z" fill="${O.cape}" stroke="${INK}" stroke-width="3"/>`:''}
- <path d="M44 120 C30 190 40 238 58 250 L142 250 C160 238 170 190 156 120 Z" fill="${H.d}" stroke="${INK}" stroke-width="3"/>
- <path d="M160 70 C204 70 214 140 190 186 C182 160 176 120 160 104Z" fill="${H.t}" stroke="${INK}" stroke-width="3"/>
+ return sv(`${defs}${accSVG(L,'back')}
+ ${O.cape?`<path d="M30 206 C20 236 22 256 26 262 L174 262 C178 256 180 236 170 206 C150 196 50 196 30 206Z" fill="${O.cape}" stroke="${INK}" stroke-width="3"/>`:''}${HS.back}
  <path d="M56 214 C60 196 140 196 144 214 L150 262 L50 262Z" fill="${O.sh}" stroke="${INK}" stroke-width="3"/>
  ${O.sailor?`<path d="M62 204 L100 236 L138 204 L146 222 L100 250 L54 222Z" fill="#5aa8e8" stroke="${INK}" stroke-width="2.6"/><path d="M66 214 L100 240 L134 214" fill="none" stroke="#fff" stroke-width="2.4"/>`:''}
  <path d="M42 230 C46 212 64 206 72 214 L64 262 L36 262Z" fill="${O.jk}" stroke="${INK}" stroke-width="3"/><path d="M158 230 C154 212 136 206 128 214 L136 262 L164 262Z" fill="${O.jk}" stroke="${INK}" stroke-width="3"/>
  <path d="M86 206 L100 224 L114 206" fill="${O.rb}" stroke="${INK}" stroke-width="2.6"/><path d="M100 222 l-12 12 12 -4 12 4z" fill="${O.rb}" stroke="${INK}" stroke-width="2.4"/>
  ${O.spark?`<path d="M74 236 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1z M128 240 l2 4 4 .8 -3 2.6 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -2.6 4 -.8z" fill="#ffd84d" stroke="${INK}" stroke-width="1.2"/>`:''}
- <path d="M88 186 h24 v22 h-24z" fill="#ffe3d6" stroke="${INK}" stroke-width="2.6"/>
+ ${HS.side}
+ <path d="M88 186 h24 v22 h-24z" fill="#ffe3d6" stroke="${INK}" stroke-width="2.6"/>${accSVG(L,'neck')}
  <ellipse cx="100" cy="122" rx="56" ry="60" fill="#ffe8de" stroke="${INK}" stroke-width="3"/>
  ${eyes(78,122,136,'#8b5cf6',e)}
  <ellipse cx="66" cy="156" rx="8" ry="4" fill="#ff9fb8" opacity=".7"/><ellipse cx="134" cy="156" rx="8" ry="4" fill="#ff9fb8" opacity=".7"/>
  ${mouth(100,164,e)}
- <path d="M42 120 C36 58 72 44 100 44 C134 44 166 60 158 122 C150 100 140 92 132 86 C134 98 126 108 120 112 C120 98 112 90 104 86 C100 100 86 108 74 110 C80 100 80 92 78 88 C66 96 54 106 42 120Z" fill="${H.c}" stroke="${INK}" stroke-width="3"/>
- <path d="M70 64 q20 -10 44 -4" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>
- ${decoSVG(O.deco)}
+ ${eyewear(accGet(L,'eyes','none'),78,122,136)}
+ ${HS.front}
+ ${(()=>{const c=accGet(L,'clip','none');/* 選了髮夾，就取代衣服原本的頭飾（皇冠除外） */return c!=='none'?`<g transform="translate(152 72) scale(1.25)">${clipArt(c,0,0)}</g>`+(O.deco==='crown'?decoSVG('crown'):''):decoSVG(O.deco);})()}${accSVG(L,'head')}
  ${arm}`,'0 0 210 262');
 }
 /* ===== 魔法陣收藏 ===== */
@@ -299,6 +373,61 @@ function beast(expr='smile'){
 }
 CH.g=beast;CHN.g='毛球獸';
 Object.assign(BG,{forest:'linear-gradient(#c9f2d9,#e8ffe9 55%,#b9e6a8)',dungeon:'linear-gradient(#3b3458,#5a4f7a 60%,#2a2540)',sky:'linear-gradient(#8fd3ff,#d9f0ff 60%,#fff6e0)',city:'linear-gradient(#ffd6a8,#ffb3c8 55%,#9d86ef)'});
+
+/* ===== 髮夾、眼鏡：月希、星綺共用的配件 ===== */
+function clipArt(id,x,y,alt){
+ const T=`transform="translate(${x} ${y})"`,s=`stroke="${INK}" stroke-width="2"`;
+ if(id==='clipmoon')return `<path ${T} d="M0 -10 a12 12 0 1 0 6 20 a9 9 0 1 1 -6 -20z" fill="#ffe08a" ${s}/>`;
+ if(id==='clipstar')return `<path ${T} d="M0 -13 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="${alt?'#7fd8ff':'#ffd84d'}" ${s}/>`;
+ if(id==='clipheart')return `<path ${T} d="M0 10 C-14 0 -10 -12 0 -5 C10 -12 14 0 0 10Z" fill="${alt?'#ff9fb8':'#ff5c8a'}" ${s}/>`;
+ if(id==='clipflower')return `<g ${T}>${[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cy="-7" rx="5" ry="7" fill="${alt?'#b9a2ff':'#fff'}" ${s}/>`).join('')}<circle r="4.5" fill="#ffd84d" ${s}/></g>`;
+ if(id==='clipnote')return `<g ${T}><path d="M-2 6 V-12 L10 -15 V3" fill="none" stroke="${INK}" stroke-width="3"/><ellipse cx="-6" cy="7" rx="6" ry="4.5" fill="${alt?'#7fd8ff':'#7c3aed'}" ${s}/><ellipse cx="6" cy="4" rx="6" ry="4.5" fill="${alt?'#7fd8ff':'#7c3aed'}" ${s}/></g>`;
+ if(id==='clipcrown')return `<path ${T} d="M-10 6 L-12 -8 L-5 -2 L0 -12 L5 -2 L12 -8 L10 6Z" fill="#ffd84d" ${s}/>`;
+ return '';}
+function eyewear(id,x1,x2,y){
+ if(!id||id==='none')return '';
+ const br=(c,w)=>`<path d="M${(x1+x2)/2-4} ${y-2} q4 -4 8 0 M${x1-18} ${y-4} l-14 -4 M${x2+18} ${y-4} l14 -4" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ if(id==='eyeround')return `<g fill="#ffffff22" stroke="#4a3a6a" stroke-width="3.2"><circle cx="${x1}" cy="${y}" r="18"/><circle cx="${x2}" cy="${y}" r="18"/></g>${br('#4a3a6a',3)}`;
+ if(id==='eyered')return `<g fill="#ffffff22" stroke="#e6304f" stroke-width="3.4"><rect x="${x1-18}" y="${y-14}" width="36" height="28" rx="7"/><rect x="${x2-18}" y="${y-14}" width="36" height="28" rx="7"/></g>${br('#e6304f',3)}`;
+ const heart=x=>`<path transform="translate(${x} ${y})" d="M0 16 C-26 0 -18 -20 0 -9 C18 -20 26 0 0 16Z" fill="#ff8fb855" stroke="#ff5c8a" stroke-width="3.2"/>`;
+ if(id==='eyeheart')return heart(x1)+heart(x2)+br('#ff5c8a',3);
+ if(id==='eyeshades')return `<g fill="#2b2140" stroke="${INK}" stroke-width="2.6"><path d="M${x1-20} ${y-10} h40 l-4 16 c-2 8 -28 8 -32 0z"/><path d="M${x2-20} ${y-10} h40 l-4 16 c-2 8 -28 8 -32 0z"/></g><path d="M${x1-14} ${y-6} l8 0" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${x2-14} ${y-6} l8 0" stroke="#fff" stroke-width="3" opacity=".7"/>${br(INK,3)}`;
+ if(id==='eyemono')return `<circle cx="${x2}" cy="${y}" r="17" fill="#ffffff22" stroke="#c98a3c" stroke-width="3.4"/><path d="M${x2+12} ${y+12} q14 20 4 50" fill="none" stroke="#c98a3c" stroke-width="1.6"/>`;
+ return '';}
+const ACC2={
+ clipmoon:{n:'月亮髮夾',s:'clip'},clipstar:{n:'星星髮夾',s:'clip'},clipheart:{n:'愛心髮夾',s:'clip'},clipflower:{n:'小花髮夾',s:'clip'},clipnote:{n:'音符髮夾',s:'clip'},clipcrown:{n:'小皇冠髮夾',s:'clip'},
+ eyeround:{n:'圓框眼鏡',s:'eyes'},eyered:{n:'紅框方眼鏡',s:'eyes'},eyeheart:{n:'愛心眼鏡',s:'eyes'},eyeshades:{n:'酷酷墨鏡',s:'eyes'},eyemono:{n:'偵探單眼鏡',s:'eyes'}};
+Object.keys(ACC2).forEach(k=>{const a=ACC2[k];a.g=a.s==='clip'?clipArt(k,50,50):eyewear(k,78,122,50);a.v=a.s==='clip'?'32 32 36 36':'36 22 128 56';});
+/* 髮夾、眼鏡有預設值；拿下時存成 none */
+function accGet(L,slot,def){const A=(L&&L.acc)||{};return A[slot]===undefined||A[slot]===''?def:A[slot];}
+
+{const o=Object.assign({},STYLES);for(const k in STYLES)delete STYLES[k];Object.assign(STYLES,{sidetail:{n:'側馬尾長髮'}},o);}
+/* ===== 配件：可以疊加在服裝上（頭飾、頸飾、背飾各一件） ===== */
+const ASLOT={clip:'髮夾',eyes:'眼鏡',head:'頭飾',neck:'頸飾',back:'背飾'};
+const ACCS={
+ ribbon:{n:'紅蝴蝶結',s:'head',g:`<g transform="translate(142 64) rotate(15)"><path d="M0 0 L-18 -11 L-18 11Z M0 0 L18 -11 L18 11Z" fill="#e6304f" stroke="${INK}" stroke-width="2.4"/><circle r="5" fill="#ff7a8a" stroke="${INK}" stroke-width="2"/></g>`},
+ feather:{n:'雲雀羽毛',s:'head',g:`<g transform="translate(56 70) rotate(-35)"><path d="M0 -34 C14 -20 12 10 0 22 C-12 10 -14 -20 0 -34Z" fill="#c9d6ea" stroke="${INK}" stroke-width="2.4"/><path d="M0 -30 V28" stroke="${INK}" stroke-width="1.6"/><path d="M0 -14 l7 -5 M0 -4 l8 -5 M0 6 l7 -5 M0 -14 l-7 -5 M0 -4 l-8 -5 M0 6 l-7 -5" stroke="#8a9ab8" stroke-width="1.4"/></g>`},
+ band:{n:'運動頭帶',s:'head',g:`<path d="M44 106 C66 82 134 82 156 106" stroke="${INK}" stroke-width="13" fill="none"/><path d="M44 106 C66 82 134 82 156 106" stroke="#e6304f" stroke-width="9" fill="none"/><path d="M47 103 C68 84 132 84 153 103" stroke="#fff" stroke-width="2.4" fill="none"/>`},
+ antenna:{n:'蜜蜂觸角',s:'head',g:`<path d="M84 52 Q76 30 64 16 M116 52 Q124 30 136 16" stroke="${INK}" stroke-width="3.4" fill="none"/><circle cx="64" cy="14" r="8" fill="#ffd84d" stroke="${INK}" stroke-width="2.4"/><circle cx="136" cy="14" r="8" fill="#ffd84d" stroke="${INK}" stroke-width="2.4"/>`},
+ horn:{n:'小火龍角',s:'head',g:`<path d="M70 62 L62 28 L86 52Z M130 62 L138 28 L114 52Z" fill="#fff6dc" stroke="${INK}" stroke-width="2.6"/><path d="M90 50 l5 -12 5 12 M100 48 l5 -12 5 12" fill="#ff9a3c" stroke="${INK}" stroke-width="2"/>`},
+ flowerpin:{n:'窗花髮簪',s:'head',g:`<g transform="translate(146 76)"><path d="M-6 6 L-26 40" stroke="#c98a3c" stroke-width="4"/>${[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cy="-9" rx="6" ry="9" fill="#e6304f" stroke="${INK}" stroke-width="1.8"/>`).join('')}<circle r="5" fill="#ffd84d" stroke="${INK}" stroke-width="1.6"/><circle cx="-26" cy="46" r="4" fill="#ffd84d" stroke="${INK}" stroke-width="1.4"/></g>`},
+ bearmuff:{n:'北極熊耳罩',s:'head',g:`<path d="M42 116 C40 40 160 40 158 116" stroke="#3fc6c0" stroke-width="7" fill="none"/><circle cx="40" cy="122" r="19" fill="#fbfcff" stroke="${INK}" stroke-width="2.8"/><circle cx="160" cy="122" r="19" fill="#fbfcff" stroke="${INK}" stroke-width="2.8"/><circle cx="40" cy="122" r="9" fill="#d7dfee"/><circle cx="160" cy="122" r="9" fill="#d7dfee"/>`},
+ catears:{n:'石虎耳朵',s:'head',g:`<path d="M52 82 L50 34 L88 58Z M148 82 L150 34 L112 58Z" fill="#d9a860" stroke="${INK}" stroke-width="2.8"/><path d="M58 70 L57 46 L76 58Z M142 70 L143 46 L124 58Z" fill="#2b2140"/><circle cx="62" cy="54" r="3.4" fill="#fff"/><circle cx="138" cy="54" r="3.4" fill="#fff"/>`},
+ wreath:{n:'森林花環',s:'head',g:`<path d="M46 100 C50 54 150 54 154 100" stroke="#5cb85c" stroke-width="6" fill="none"/>${[[48,92,'#ff8fb8'],[60,70,'#ffd84d'],[80,56,'#ff8fb8'],[100,52,'#fff'],[120,56,'#ff8fb8'],[140,70,'#ffd84d'],[152,92,'#ff8fb8']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="${INK}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="2.4" fill="#e89a00"/>`).join('')}`},
+ crown:{n:'雙王國皇冠',s:'head',g:`<path d="M76 54 L72 26 L88 40 L100 18 L112 40 L128 26 L124 54Z" fill="#ffd84d" stroke="${INK}" stroke-width="2.6"/><circle cx="100" cy="18" r="4" fill="#7c3aed"/><circle cx="100" cy="46" r="4" fill="#e6304f" stroke="${INK}" stroke-width="1.4"/>`},
+ bowtie:{n:'紅領結',s:'neck',g:`<g transform="translate(100 210)"><path d="M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z" fill="#e6304f" stroke="${INK}" stroke-width="2.4"/><rect x="-4" y="-4" width="8" height="8" rx="2" fill="#ff7a8a" stroke="${INK}" stroke-width="1.8"/></g>`},
+ badge:{n:'班長徽章',s:'neck',g:`<g transform="translate(78 240)"><circle r="11" fill="#ffd84d" stroke="${INK}" stroke-width="2.4"/><path d="M0 -6 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z" fill="#e6304f"/><path d="M-5 10 l-3 10 5 -3 3 4z M5 10 l3 10 -5 -3 -3 4z" fill="#5aa8e8" stroke="${INK}" stroke-width="1.4"/></g>`},
+ scarf:{n:'魔髮圍巾',s:'neck',g:`<path d="M80 200 C88 214 112 214 120 200 L124 212 C112 224 88 224 76 212Z" fill="#2fb5a8" stroke="${INK}" stroke-width="2.6"/><path d="M110 214 L118 256 L132 252 L122 212Z" fill="#2fb5a8" stroke="${INK}" stroke-width="2.6"/><path d="M114 228 l10 -2 M116 240 l10 -2" stroke="#fff" stroke-width="2.4"/>`},
+ steth:{n:'小醫生聽診器',s:'neck',g:`<path d="M80 204 C76 236 92 246 100 246 C108 246 124 236 120 204" stroke="#5a6070" stroke-width="4" fill="none"/><circle cx="100" cy="248" r="8" fill="#c9d3e0" stroke="${INK}" stroke-width="2.4"/>`},
+ pearl:{n:'港灣珍珠項鍊',s:'neck',g:`${[...Array(9)].map((_,i)=>{const a=Math.PI*(.15+.7*i/8),x=100-26*Math.cos(a),y=198+22*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`}).join('')}<circle cx="100" cy="226" r="6" fill="#ff8fb8" stroke="${INK}" stroke-width="1.6"/>`},
+ scope:{n:'草原望遠鏡',s:'neck',g:`<path d="M84 206 L94 234 M116 206 L106 234" stroke="#8a6a3a" stroke-width="3"/><rect x="84" y="232" width="13" height="20" rx="4" fill="#3a3e5a" stroke="${INK}" stroke-width="2"/><rect x="103" y="232" width="13" height="20" rx="4" fill="#3a3e5a" stroke="${INK}" stroke-width="2"/><rect x="95" y="238" width="10" height="7" fill="#5a6070"/><circle cx="90" cy="252" r="3" fill="#9ee7ff"/><circle cx="110" cy="252" r="3" fill="#9ee7ff"/>`},
+ pens:{n:'彩色筆箭筒',s:'back',g:`<g transform="translate(160 196) rotate(28)"><rect x="-14" y="-6" width="28" height="56" rx="6" fill="#8a5a2b" stroke="${INK}" stroke-width="2.6"/>${[['#ff5c5c',-8],['#ffd84d',0],['#5aa8e8',8]].map(([c,x])=>`<rect x="${x-3.5}" y="-40" width="7" height="36" rx="3" fill="${c}" stroke="${INK}" stroke-width="1.8"/>`).join('')}</g>`},
+ wings:{n:'小灰蝶翅膀',s:'back',g:`<path d="M60 206 C10 150 -6 196 14 226 C24 244 50 240 60 226Z M140 206 C190 150 206 196 186 226 C176 244 150 240 140 226Z" fill="#b9c3e0" stroke="${INK}" stroke-width="2.8"/><circle cx="24" cy="214" r="7" fill="#ff9a3c" stroke="${INK}" stroke-width="1.6"/><circle cx="176" cy="214" r="7" fill="#ff9a3c" stroke="${INK}" stroke-width="1.6"/><circle cx="24" cy="214" r="3" fill="${INK}"/><circle cx="176" cy="214" r="3" fill="${INK}"/>`},
+ bag:{n:'學園書包',s:'back',g:`<rect x="140" y="186" width="56" height="62" rx="10" fill="#e8594f" stroke="${INK}" stroke-width="2.8"/><path d="M140 204 h56" stroke="${INK}" stroke-width="2.4"/><rect x="162" y="198" width="12" height="10" rx="2" fill="#ffd84d" stroke="${INK}" stroke-width="1.8"/>`},
+ starcape:{n:'星星披風',s:'back',g:`<path d="M44 200 C14 220 10 250 14 262 L186 262 C190 250 186 220 156 200Z" fill="#3a3f8c" stroke="${INK}" stroke-width="3"/>${[[34,240],[60,252],[150,246],[172,232],[100,256]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.5)" d="M0 -10 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffd84d"/>`).join('')}`},
+ angel:{n:'彩虹天使翅膀',s:'back',g:`<path d="M62 200 C20 150 -4 170 6 200 C-4 214 10 232 30 230 C22 246 50 252 64 230Z M138 200 C180 150 204 170 194 200 C204 214 190 232 170 230 C178 246 150 252 136 230Z" fill="#fff" stroke="${INK}" stroke-width="2.8"/><path d="M20 194 q16 6 30 18 M16 212 q18 4 34 12 M180 194 q-16 6 -30 18 M184 212 q-18 4 -34 12" stroke="#c9b8ff" stroke-width="2.4" fill="none"/>`}};
+function accSVG(L,slot){const A=(L&&L.acc)||{};const id=A[slot];return id&&ACCS[id]&&ACCS[id].s===slot?ACCS[id].g:'';}
+Object.assign(ACCS,ACC2);
 
 /* ===== 見習篇：南一三上 第9單元「圓」 ===== */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -512,7 +641,7 @@ const _ca=circleArt;circleArt=function(id,r=54){const C=CIRCLES[id]||CIRCLES.bas
   crownk:()=>rot(12,a=>`<path transform="rotate(${a})" d="M0 ${-r*.34}L${r*.06} ${-r*.62}L0 ${-r*.74}L${-r*.06} ${-r*.62}Z" fill="${c}"/>`)+`<g transform="scale(${r/70})"><path d="M-20 10 L-22 -12 L-10 -2 L0 -18 L10 -2 L22 -12 L20 10Z" fill="#ffd84d" stroke="${INK}" stroke-width="2"/><circle cy="-18" r="3" fill="#ff5c8a"/></g>`};
  if(K[C.k])return base+K[C.k]();return _ca(id,r);};
 /* 過關獎勵：第一次完成那一話就解鎖 */
-const EP_REWARD={5:[['outfit','candy'],['circle','sweet']],6:[['circle','rain']],7:[['outfit','dancer'],['circle','dance']],8:[['hair','peach'],['circle','pie']],9:[['outfit','grad'],['circle','ribbon']]};
+const EP_REWARD={1:[['acc','band']],2:[['acc','antenna']],3:[['acc','steth']],4:[['acc','horn']],5:[['outfit','candy'],['circle','sweet'],['acc','bag']],6:[['circle','rain'],['acc','wings']],7:[['outfit','dancer'],['circle','dance'],['acc','bearmuff']],8:[['hair','peach'],['circle','pie'],['acc','flowerpin']],9:[['outfit','grad'],['circle','ribbon'],['acc','pens'],['acc','scope']]};
 const stu=(q,o,h)=>{const u=[...new Set(o)];if(u.length<o.length)u.push('都不是');return {q,o:u,a:0,h};};
 const fr=(k,n)=>`<span class="fr"><i>${k}</i><b>${n}</b></span>`;
 const frT=(k,n)=>`${n}分之${k}`;
@@ -769,13 +898,17 @@ const LVS=[{xp:0,t:'見習練習生',u:[]},{xp:80,t:'練習生',u:[['outfit','st
  {xp:720,t:'魔導偶像',u:[['outfit','mage'],['circle','heart']]},{xp:950,t:'王牌偶像',u:[['outfit','meteor'],['hair','gold'],['circle','sun']]},
  {xp:1200,t:'偶像魔導師',u:[['outfit','queen'],['hair','silver'],['circle','galaxy']]},{xp:1500,t:'傳說偶像魔導師',u:[['outfit','rainbow'],['circle','rainbow']]},
  {xp:2000,t:'星光指揮家',u:[['hair','cocoa'],['hair','night']]},{xp:2600,t:'魔導偶像團長',u:[['outfit','starnight'],['circle','crownk']]},{xp:3300,t:'傳說見習大魔導',u:[['outfit','aurora']]}];
+/* 完整版：髮型與配件 */
+[[1,['style','hightwin'],['acc','clipheart']],[2,['acc','bowtie']],[3,['style','buns'],['acc','clipflower']],[4,['acc','badge'],['acc','feather']],[5,['style','braid'],['acc','eyeheart'],['acc','wreath']],
+ [6,['acc','clipnote'],['acc','pearl']],[7,['style','bob'],['acc','starcape'],['acc','eyered']],[8,['style','wavy'],['acc','angel'],['acc','crown']],[9,['style','lowtwin'],['acc','eyeshades'],['acc','scarf']],
+ [10,['acc','clipcrown'],['acc','clipmoon'],['acc','eyeround']],[11,['acc','eyemono'],['acc','catears']]].forEach(([i,...u])=>LVS[i].u.push(...u));
 const lvOf=x=>{let l=0;LVS.forEach((L,i)=>{if(x>=L.xp)l=i});return l;};
-const DEF_ITEMS={outfit:['trainee'],hair:['lav'],circle:['basic']};
+const DEF_ITEMS={outfit:['trainee'],hair:['lav'],circle:['basic'],style:['sidetail','long','pony'],acc:['ribbon','clipstar']};
 function unlockLv(kind,id){if(DEF_ITEMS[kind].includes(id))return 0;const i=LVS.findIndex(L=>L.u.some(([k,x])=>k===kind&&x===id));return i;}
 const epOf=(kind,id)=>{for(const n in (typeof EP_REWARD!=='undefined'?EP_REWARD:{}))if(EP_REWARD[n].some(([k,x])=>k===kind&&x===id))return +n;return 0;};
 const owned=(kind,id)=>{const e=epOf(kind,id);if(e)return !!S.done[e];return lvOf(S.xp)>=unlockLv(kind,id);};
 const lockTxt=(kind,id)=>{const e=epOf(kind,id);return e?`完成第${e}話解鎖`:`Lv.${unlockLv(kind,id)+1} 解鎖`;};
-const ITEMN={outfit:k=>OUTFITS[k].n,hair:k=>HAIRS[k].n+'頭髮',circle:k=>CIRCLES[k].n};
+const ITEMN={style:k=>STYLES[k].n,acc:k=>ACCS[k].n,outfit:k=>OUTFITS[k].n,hair:k=>HAIRS[k].n+'頭髮',circle:k=>CIRCLES[k].n};
 function lvBar(){const l=lvOf(S.xp),cur=LVS[l],nx=LVS[l+1];const pct=nx?Math.round((S.xp-cur.xp)/(nx.xp-cur.xp)*100):100;
  return `<div class="lvbar"><b>Lv.${l+1}</b><span>${cur.t}</span><div class="xpb"><i style="width:${pct}%"></i></div><small>${nx?`${S.xp} / ${nx.xp}`:'最高等級'}</small></div>`;}
 function gainXP(n){const before=lvOf(S.xp);S.xp+=n;save();toast(`+${n} 經驗值`);const after=lvOf(S.xp);if(after>before)setTimeout(()=>lvUp(after),700);}
@@ -788,13 +921,19 @@ function lvUp(l){SND.win();const L=LVS[l];const ov=document.createElement('div')
 /* ===== 更衣室 ===== */
 let WT='outfit',WBACK=null;
 function wardrobe(fromLv){if(fromLv&&!WBACK)WBACK=document.getElementById('app').innerHTML;else if(!fromLv)WBACK=null;drawWard();}
-function drawWard(){const L=S.look,lists={outfit:Object.keys(OUTFITS),hair:Object.keys(HAIRS),circle:Object.keys(CIRCLES)};
+let PEXP='laugh';
+function drawWard(){S.look.acc=S.look.acc||{};const L=S.look,lists={style:Object.keys(STYLES),acc:Object.keys(ACCS).sort((a,b)=>Object.keys(ASLOT).indexOf(ACCS[a].s)-Object.keys(ASLOT).indexOf(ACCS[b].s)),outfit:Object.keys(OUTFITS),hair:Object.keys(HAIRS),circle:Object.keys(CIRCLES)};
  app().innerHTML=`<div class="top"><button class="go w sm" onclick="wardClose()">◀ ${WBACK?'回到冒險':'回去'}</button><b>更衣室</b><span></span></div>
  ${lvBar()}
- <div class="stagev"><svg class="spinc" viewBox="-60 -60 120 120">${circleArt(L.circle)}</svg><div class="sv2">${hoshika('happy')}</div></div>
- <div class="wtabs">${[['outfit','服裝'],['hair','髮色'],['circle','魔法陣']].map(([k,n])=>`<button class="${WT===k?'on':''}" onclick="WT='${k}';drawWard()">${n}</button>`).join('')}</div>
- <div class="witems">${lists[WT].map(id=>{const ok=owned(WT,id),on=L[WT]===id;const pic=WT==='circle'?`<svg viewBox="-62 -62 124 124">${circleArt(id)}</svg>`:WT==='hair'?`<i class="hsw" style="background:linear-gradient(${HAIRS[id].c},${HAIRS[id].d})"></i>`:`<i class="osw" style="background:${OUTFITS[id].rainbow?'linear-gradient(90deg,#ff9fb8,#ffe08a,#a8ecd0,#b9a2ff)':OUTFITS[id].jk}"><em style="background:${OUTFITS[id].rb}"></em></i>`;
-  return `<button class="wi ${on?'on':''} ${ok?'':'lk'}" ${ok?`onclick="S.look.${WT}='${id}';save();SND.tap();drawWard()"`:''}>${pic}<b>${ITEMN[WT](id).replace('頭髮','')}</b><small>${ok?(on?'穿著中':'點我換上'):lockTxt(WT,id)}</small></button>`;}).join('')}</div>`;}
+ <div class="stagev"><svg class="spinc" viewBox="-60 -60 120 120">${circleArt(L.circle)}</svg><div class="sv2">${hoshika(PEXP)}</div></div>${WT!=='circle'||true?`<div class="exrow">${[['smile','微笑'],['laugh','開心'],['cool','酷酷'],['wink','眨眼'],['shy','靦腆的笑']].map(([k,n])=>`<button class="${PEXP===k?'on':''}" onclick="PEXP='${k}';drawWard()">${n}</button>`).join('')}</div>`:''}
+ <div class="wtabs">${[['outfit','服裝'],['acc','配件'],['style','髮型'],['hair','髮色'],['circle','魔法陣']].map(([k,n])=>`<button class="${WT===k?'on':''}" onclick="WT='${k}';drawWard()">${n}</button>`).join('')}</div>
+ ${WT==='acc'?`<p class="wtip">髮夾、眼鏡、頭飾、頸飾、背飾，每一種各可以戴一件，可以疊在任何服裝上！再點一下就拿下來。</p>`:''}<div class="witems">${lists[WT].map(id=>{const ok=owned(WT,id),on=WT==='acc'?accCur(ACCS[id].s)===id:L[WT]===id;const pic=itemPic(WT,id);
+  return `<button class="wi ${on?'on':''} ${ok?'':'lk'}" ${ok?(WT==='acc'?`onclick="accToggle('${id}')"`:`onclick="S.look.${WT}='${id}';save();SND.tap();drawWard()"`):''}>${pic}${WT==='acc'?`<em class="aslot">${ASLOT[ACCS[id].s]}</em>`:''}<b>${ITEMN[WT](id).replace('頭髮','')}</b><small>${ok?(on?(WT==='acc'?'戴著中（點我拿下）':'穿著中'):(WT==='acc'?'點我戴上':'點我換上')):lockTxt(WT,id)}</small></button>`;}).join('')}</div>`;}
+function itemPic(k,id){return k==='circle'?`<svg viewBox="-62 -62 124 124">${circleArt(id)}</svg>`:k==='hair'?`<i class="hsw" style="background:linear-gradient(${HAIRS[id].c},${HAIRS[id].d})"></i>`:k==='style'?`<div class="spw">${stylePrev(id)}</div>`:k==='acc'?`<svg class="asw" viewBox="${ACCS[id].v||{head:'20 0 160 130',neck:'50 180 100 80',back:'0 150 220 112'}[ACCS[id].s]}">${ACCS[id].g}</svg>`:`<i class="osw" style="background:${OUTFITS[id].rainbow?'linear-gradient(90deg,#ff9fb8,#ffe08a,#a8ecd0,#b9a2ff)':OUTFITS[id].jk}"><em style="background:${OUTFITS[id].rb}"></em></i>`;}
+function stylePrev(id){const o=S.look.style;S.look.style=id;const h=hoshika('smile');S.look.style=o;return h;}
+const ACCDEF={clip:'none',eyes:'none'};
+function accCur(s){const v=(S.look.acc||{})[s];return (v===undefined||v==='')&&ACCDEF[s]?ACCDEF[s]:v;}
+function accToggle(id){const s=ACCS[id].s;S.look.acc=S.look.acc||{};S.look.acc[s]=accCur(s)===id?(ACCDEF[s]?'none':''):id;save();SND.tap();drawWard();}
 function wardClose(){if(WBACK&&WBACK.includes('class="fin"')){WBACK=null;home();scrollTo(0,0);return;}if(WBACK){app().innerHTML=WBACK;WBACK=null;scrollTo(0,0);}else home();}
 /* ===== 開門頁 ===== */
 function welcome(){app().innerHTML=`<div class="wel">
@@ -886,7 +1025,7 @@ function judge(ok){const q=M.q;S.tot++;const ua=q.choice?'':' '+q.unit;
 }
 function toTwin(){M.done=false;M.phase='twin';M.q=EP.missions[M.i].gen();M.inp='';M.hintOpen=false;M.wrong=0;M.first=true;drawM();scrollTo(0,0);}
 /* ===== 完成 ===== */
-function rewardBox(list){const b=document.createElement('div');b.className='rwd';b.innerHTML=`<div class="rwh">✦ 過關獎勵：新造型 ✦</div><div class="rwi">${list.map(([k,id])=>`<div>${k==='circle'?`<svg viewBox="-62 -62 124 124">${circleArt(id)}</svg>`:k==='hair'?`<i class="hsw" style="background:linear-gradient(${HAIRS[id].c},${HAIRS[id].d})"></i>`:`<i class="osw" style="background:${OUTFITS[id].jk}"><em style="background:${OUTFITS[id].rb}"></em></i>`}<b>${ITEMN[k](id)}</b></div>`).join('')}</div><button class="go sm" onclick="wardrobe(true)">去更衣室換上</button>`;const f=document.querySelector('.fin');if(f)f.insertBefore(b,f.querySelector('.nav'));}
+function rewardBox(list){const b=document.createElement('div');b.className='rwd';b.innerHTML=`<div class="rwh">✦ 過關獎勵：新造型 ✦</div><div class="rwi">${list.map(([k,id])=>`<div>${itemPic(k,id)}<b>${ITEMN[k](id)}</b></div>`).join('')}</div><button class="go sm" onclick="wardrobe(true)">去更衣室換上</button>`;const f=document.querySelector('.fin');if(f)f.insertBefore(b,f.querySelector('.nav'));}
 function ask(msg,yes,fn){SND.tap();const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="lvbox askb"><p>${msg}</p><div class="nav"><button class="go w" id="askno">先不要</button><button class="go" id="askyes">${yes}</button></div></div>`;document.body.appendChild(ov);ov.querySelector('#askno').onclick=()=>ov.remove();ov.querySelector('#askyes').onclick=()=>{ov.remove();fn();};}
 function quitEp(){ask(EP.practice?'要離開練功房，回到首頁嗎？':'要回到首頁嗎？<br>這一話要重新開始喔。','回首頁',()=>{scrollTo(0,0);home();});}
 /* ===== 練功房 ===== */
