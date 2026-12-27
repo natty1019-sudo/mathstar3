@@ -198,7 +198,7 @@ function hairLayers(style,H,cfg){
  if(style==='bob')side=hairMass([[cfg.base,H.d]]);
  if(style==='braid')side=[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="${44+i*2.6}" cy="${140+i*15}" rx="12" ry="10" fill="${H.t}" stroke="${INK}" stroke-width="3"/><path d="M${36+i*2.6} ${138+i*15} q8 6 16 0" fill="none" stroke="${H.d}" stroke-width="2"/>`).join('')
   +`<path d="M60 254 l4 12 4 -12" fill="${H.t}" stroke="${INK}" stroke-width="3"/>`+tieC(64,253);
- if(side0)side+=hairMass([['M156 70 C204 70 214 140 190 188 C182 160 176 122 158 104Z',H.t]])+`<path d="M182 110 q8 30 2 62" fill="none" stroke="${H.d}" stroke-width="2.2"/>`+tieC(160,80);
+ if(side0)side+=hairMass([['M156 70 C204 70 214 140 190 188 C182 160 176 122 158 104Z',H.t]])+`<path d="M182 110 q8 30 2 62" fill="none" stroke="${H.d}" stroke-width="2.2"/>`+(cfg.hideTie?'':tieC(160,80));
  return {back,side:g(side),front};}
 
 /* 月希：瀏海和兩側頭髮畫成同一個輪廓 */
@@ -264,7 +264,7 @@ function decoSVG(d){return {
 function hoshika(expr='smile',pose=''){
  const e=expr,L=curLook(),H=HAIRS[L.hair]||HAIRS.lav,O=OUTFITS[L.outfit]||OUTFITS.trainee;
  const sleeve=O.jk;
- const HS=hairLayers(STYLES[L.style]?L.style:'sidetail',H,{base:'M44 118 C38 150 42 172 52 176 L148 176 C158 172 162 150 156 118Z',dy:0,tie:'#ff8fb8',whole:hoshikaHair,bangsExtra:'<path d="M70 64 q20 -10 44 -4" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>'});
+ const HS=hairLayers(STYLES[L.style]?L.style:'sidetail',H,{hideTie:headSide(L)==='R'||(accGet(L,'clip','none')!=='none'&&headSide(L)!=='R'),base:'M44 118 C38 150 42 172 52 176 L148 176 C158 172 162 150 156 118Z',dy:0,tie:'#ff8fb8',whole:hoshikaHair,bangsExtra:'<path d="M70 64 q20 -10 44 -4" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>'});
  const arm=pose==='point'?`<path d="M150 214 L188 168" stroke="#ffe3d6" stroke-width="13"/><circle cx="190" cy="164" r="8" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`
   :pose==='fist'?`<path d="M148 222 L172 186" stroke="${sleeve}" stroke-width="16"/><circle cx="175" cy="180" r="10" fill="#ffe3d6" stroke="${INK}" stroke-width="2.4"/>`:'';
  const defs=O.rainbow?`<defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#ff9fb8"/><stop offset=".33" stop-color="#ffe08a"/><stop offset=".66" stop-color="#a8ecd0"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>`:'';
@@ -283,7 +283,7 @@ function hoshika(expr='smile',pose=''){
  ${mouth(100,164,e)}
  ${eyewear(accGet(L,'eyes','none'),78,122,136)}
  ${HS.front}
- ${(()=>{const c=accGet(L,'clip','none');/* 選了髮夾，就取代衣服原本的頭飾（皇冠除外） */return c!=='none'?`<g transform="translate(152 72) scale(1.25)">${clipArt(c,0,0)}</g>`+(O.deco==='crown'?decoSVG('crown'):''):decoSVG(O.deco);})()}${accSVG(L,'head')}
+ ${(()=>{const c=accGet(L,'clip','none'),hs=headSide(L);if(c==='none')return showDeco(L,O)?decoSVG(O.deco):'';/* 頭飾在右邊時，髮夾改戴左邊 */return hs==='R'?`<g transform="translate(56 86) scale(1.15)">${clipArt(c,0,0)}</g>`:`<g transform="translate(152 72) scale(1.25)">${clipArt(c,0,0)}</g>`;})()}${accSVG(L,'head')}
  ${arm}`,'0 0 210 262');
 }
 /* ===== 魔法陣收藏 ===== */
@@ -400,6 +400,10 @@ const ACC2={
 Object.keys(ACC2).forEach(k=>{const a=ACC2[k];a.g=a.s==='clip'?clipArt(k,50,50):eyewear(k,78,122,50);a.v=a.s==='clip'?'32 32 36 36':'36 22 128 56';});
 /* 髮夾、眼鏡有預設值；拿下時存成 none */
 function accGet(L,slot,def){const A=(L&&L.acc)||{};return A[slot]===undefined||A[slot]===''?def:A[slot];}
+
+/* 頭飾在頭的哪一邊：避免和髮夾、衣服附的頭飾疊在一起 */
+function headSide(L){const h=L&&L.acc&&L.acc.head;if(!h||h==='none'||typeof ACCS==='undefined'||!ACCS[h])return '';const m=/translate\((\d+)/.exec(ACCS[h].g||'');if(!m)return 'T';const x=+m[1];return x>115?'R':x<85?'L':'T';}
+function showDeco(L,O){/* 戴了頭飾或自己選了髮夾，就不顯示衣服附的頭飾 */const a=L.acc||{};return !((a.clip&&a.clip!=='none')||(a.head&&a.head!=='none'));}
 
 {const o=Object.assign({},STYLES);for(const k in STYLES)delete STYLES[k];Object.assign(STYLES,{sidetail:{n:'側馬尾長髮'}},o);}
 /* ===== 配件：可以疊加在服裝上（頭飾、頸飾、背飾各一件） ===== */
